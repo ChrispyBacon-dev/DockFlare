@@ -29,6 +29,8 @@ from app.core.state_manager import managed_rules, state_lock
 from docker.errors import NotFound, APIError 
 import requests 
 
+logger = logging.getLogger(__name__)
+
 _tunnel_operation_locks = {}
 _tunnel_operation_locks_guard = threading.Lock()
 
@@ -425,6 +427,20 @@ def get_cloudflared_container():
             cloudflared_agent_state["last_action_status"] = "Error: Unexpected get agent: {e}"
             return None
 
+def _is_managed_cloudflared(container):
+    labels = container.attrs.get("Config", {}).get("Labels") or {}
+    return labels.get("managed-by") == "dockflare"
+
+
+def _report_cloudflared_name_conflict(container):
+    msg = (
+        f"Error: Container '{container.name}' lacks the managed-by=dockflare label. "
+        "Leaving it unchanged. Resolve the container name conflict first."
+    )
+    cloudflared_agent_state["last_action_status"] = msg
+    logger.error(msg)
+
+
 def update_cloudflared_container_status():
     from app import app
     with app.app_context():
@@ -453,7 +469,7 @@ def update_cloudflared_container_status():
 
         container = get_cloudflared_container() 
         new_status = "not_found"
-        if container:
+        if container and _is_managed_cloudflared(container):
             try:
                 container.reload()
                 new_status = container.status
@@ -520,6 +536,16 @@ def ensure_docker_network_exists(network_name):
         return False
 
 def start_cloudflared_container():
+    if config.USE_EXTERNAL_CLOUDFLARED:
+        return False
+
+    edge_ip_version = config.CLOUDFLARED_EDGE_IP_VERSION
+    if edge_ip_version not in (None, "4", "6", "auto"):
+        msg = "Error: CLOUDFLARED_EDGE_IP_VERSION must be 4, 6, auto or unset."
+        cloudflared_agent_state["last_action_status"] = msg
+        logger.error(msg)
+        return False
+
     from app import app
     with app.app_context():
         container_name = current_app.config.get('CLOUDFLARED_CONTAINER_NAME')
@@ -544,6 +570,10 @@ def start_cloudflared_container():
         needs_recreate = False
 
         if container:
+            if not _is_managed_cloudflared(container):
+                _report_cloudflared_name_conflict(container)
+                return False
+
             logging.info(f"Found existing agent container '{container.name}' with status: {container.status}. Checking configuration...")
             
             network_mode = container.attrs.get('HostConfig', {}).get('NetworkMode', 'default')
@@ -558,6 +588,19 @@ def start_cloudflared_container():
             except Exception as img_err:
                  logging.warning(f"Could not reliably determine image for running agent container: {img_err}")
             
+            env = container.attrs.get("Config", {}).get("Env") or []
+            actual_edge_ip_version = next(
+                (
+                    entry.partition("=")[2]
+                    for entry in env
+                    if entry.startswith("TUNNEL_EDGE_IP_VERSION=")
+                ),
+                None,
+            )
+            if actual_edge_ip_version != edge_ip_version:
+                logger.warning("Edge IP version mismatch. Recreation required.")
+                needs_recreate = True
+
             desired_metrics_port = config.CLOUDFLARED_METRICS_PORT
             port_bindings = container.attrs.get('HostConfig', {}).get('PortBindings', {})
             
@@ -648,6 +691,10 @@ def start_cloudflared_container():
                     "ports": ports_mapping,
                     "extra_hosts": {"host.docker.internal": "host-gateway"}, 
                 }
+                if edge_ip_version is not None:
+                    container_params["environment"] = {
+                        "TUNNEL_EDGE_IP_VERSION": edge_ip_version
+                    }
                 new_container = docker_client.containers.run(**container_params)
                 msg = f"Successfully created and started agent container '{new_container.name}' ({new_container.id[:12]})."
                 cloudflared_agent_state["last_action_status"] = msg
@@ -689,6 +736,10 @@ def stop_cloudflared_container():
                 cloudflared_agent_state["container_status"] = "not_found"
             success_flag = True
             return True
+
+        if not _is_managed_cloudflared(container):
+            _report_cloudflared_name_conflict(container)
+            return False
 
         try:
             container.reload()
