@@ -34,6 +34,8 @@ DockFlare passes the value to [cloudflared](https://developers.cloudflare.com/cl
 
 After adding, changing or removing the variable, recreate the DockFlare service with `docker compose up -d dockflare`. DockFlare replaces the managed container if the setting differs, which can briefly interrupt traffic. Restarting with unchanged settings reuses the container. External Mode ignores this variable.
 
+DockFlare identifies its managed connector by its container name and the `managed-by=dockflare` label. If another container uses that name without the expected label, DockFlare leaves it untouched. Check which service owns the container and resolve the name conflict before retrying.
+
 ### Pros
 *   **Simplicity:** It's a "zero-configuration" setup. DockFlare handles everything for you.
 *   **Guaranteed Compatibility:** DockFlare ensures that the agent is configured in a way it can work with.

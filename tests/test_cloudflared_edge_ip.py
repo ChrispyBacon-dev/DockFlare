@@ -29,7 +29,10 @@ class CloudflaredEdgeIPTests(unittest.TestCase):
         self.container.image.tags = [self.config.CLOUDFLARED_IMAGE]
         self.container.attrs = {
             "HostConfig": {"NetworkMode": "test-net", "PortBindings": {"2000/tcp": []}},
-            "Config": {"Env": ["OTHER=value=1", "TUNNEL_EDGE_IP_VERSION_EXTRA=6"]},
+            "Config": {
+                "Labels": {"managed-by": "dockflare"},
+                "Env": ["OTHER=value=1", "TUNNEL_EDGE_IP_VERSION_EXTRA=6"],
+            },
         }
 
     def reconcile(self, version):
@@ -48,6 +51,7 @@ class CloudflaredEdgeIPTests(unittest.TestCase):
                     self.assertEqual(
                         params["environment"], {"TUNNEL_EDGE_IP_VERSION": version}
                     )
+                self.assertEqual(params["labels"]["managed-by"], "dockflare")
                 self.assertEqual(params["ports"], {"2000/tcp": 2000})
                 self.assertEqual(params["command"][-2:], ["--token", "test-token"])
 
@@ -71,6 +75,40 @@ class CloudflaredEdgeIPTests(unittest.TestCase):
                 self.assertTrue(self.reconcile(new))
                 self.container.remove.assert_called_once_with(force=True)
                 self.client.containers.run.assert_called_once()
+
+    def test_unowned_container_survives_override_removal(self):
+        config = self.container.attrs["Config"]
+        config["Env"].append("TUNNEL_EDGE_IP_VERSION=6")
+        for labels in (None, {}, {"managed-by": "other"}):
+            with self.subTest(labels=labels):
+                config["Labels"] = labels
+                with self.assertLogs(level="ERROR"):
+                    self.assertFalse(self.reconcile(None))
+                self.assertIn(
+                    "managed-by=dockflare",
+                    manager.cloudflared_agent_state["last_action_status"],
+                )
+        self.container.remove.assert_not_called()
+        self.client.images.pull.assert_not_called()
+        self.client.containers.run.assert_not_called()
+
+    def test_unowned_container_is_not_started_or_stopped(self):
+        del self.container.attrs["Config"]["Labels"]
+        with self.assertLogs(level="ERROR"):
+            self.container.status = "exited"
+            self.assertFalse(self.reconcile(None))
+            self.container.status = "running"
+            self.assertFalse(manager.stop_cloudflared_container())
+        self.container.start.assert_not_called()
+        self.container.stop.assert_not_called()
+
+    def test_unowned_container_does_not_report_a_running_connector(self):
+        self.container.attrs["Config"]["Labels"] = {}
+        manager.cloudflared_agent_state["container_status"] = "unknown"
+        manager.update_cloudflared_container_status()
+        self.assertEqual(
+            manager.cloudflared_agent_state["container_status"], "not_found"
+        )
 
     def test_invalid_setting_preserves_container(self):
         for value in ("", "invalid"):

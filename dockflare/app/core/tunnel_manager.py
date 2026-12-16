@@ -427,6 +427,20 @@ def get_cloudflared_container():
             cloudflared_agent_state["last_action_status"] = "Error: Unexpected get agent: {e}"
             return None
 
+def _is_managed_cloudflared(container):
+    labels = container.attrs.get("Config", {}).get("Labels") or {}
+    return labels.get("managed-by") == "dockflare"
+
+
+def _report_cloudflared_name_conflict(container):
+    msg = (
+        f"Error: Container '{container.name}' lacks the managed-by=dockflare label. "
+        "Leaving it unchanged. Resolve the container name conflict first."
+    )
+    cloudflared_agent_state["last_action_status"] = msg
+    logger.error(msg)
+
+
 def update_cloudflared_container_status():
     from app import app
     with app.app_context():
@@ -455,7 +469,7 @@ def update_cloudflared_container_status():
 
         container = get_cloudflared_container() 
         new_status = "not_found"
-        if container:
+        if container and _is_managed_cloudflared(container):
             try:
                 container.reload()
                 new_status = container.status
@@ -556,6 +570,10 @@ def start_cloudflared_container():
         needs_recreate = False
 
         if container:
+            if not _is_managed_cloudflared(container):
+                _report_cloudflared_name_conflict(container)
+                return False
+
             logging.info(f"Found existing agent container '{container.name}' with status: {container.status}. Checking configuration...")
             
             network_mode = container.attrs.get('HostConfig', {}).get('NetworkMode', 'default')
@@ -718,6 +736,10 @@ def stop_cloudflared_container():
                 cloudflared_agent_state["container_status"] = "not_found"
             success_flag = True
             return True
+
+        if not _is_managed_cloudflared(container):
+            _report_cloudflared_name_conflict(container)
+            return False
 
         try:
             container.reload()
