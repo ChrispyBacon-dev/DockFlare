@@ -111,6 +111,9 @@ WAITRESS_CONNECTION_LIMIT = _get_int_env('WAITRESS_CONNECTION_LIMIT', 256, minim
 WAITRESS_BACKLOG = _get_int_env('WAITRESS_BACKLOG', 2048, minimum=1)
 WAITRESS_CHANNEL_TIMEOUT = _get_int_env('WAITRESS_CHANNEL_TIMEOUT', 360, minimum=1)
 
+# Leave cloudflared's edge IP selection at its default unless explicitly set.
+CLOUDFLARED_EDGE_IP_VERSION = os.getenv("CLOUDFLARED_EDGE_IP_VERSION")
+
 # If set, enables the Prometheus metrics endpoint on the specified port.
 # The IP is hardcoded to 0.0.0.0 to be accessible within Docker networks.
 CLOUDFLARED_METRICS_PORT = os.getenv('CLOUDFLARED_METRICS_PORT')

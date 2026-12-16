@@ -416,6 +416,7 @@ curl http://localhost:5000/api/v2/overview
 
 - Product docs: [https://dockflare.app/docs](https://dockflare.app/docs)
 - Source docs in repository:
+  - [Managed cloudflared edge IP version](dockflare/app/templates/docs/en/Internal-vs-External-cloudflared.md#edge-ip-version)
   - [Multi-Server Agent Guide](dockflare/app/templates/docs/Multi-Server-Agent.md)
   - [Using the Web UI](dockflare/app/templates/docs/Using-the-Web-UI.md)
   - [Managing DNS Zones](dockflare/app/templates/docs/Managing-DNS-Zones.md)
