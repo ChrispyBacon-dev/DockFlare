@@ -393,11 +393,13 @@
         var canvas = document.getElementById('df-portal-canvas');
         if (!canvas) return;
         var ctx = canvas.getContext('2d');
+        if (!ctx) return;
         var W, H, events = [];
 
         function resize() {
-            W = canvas.width  = canvas.parentElement.clientWidth;
-            H = canvas.height = canvas.parentElement.clientHeight;
+            var host = canvas.parentElement;
+            W = canvas.width  = host ? host.clientWidth : 0;
+            H = canvas.height = host ? host.clientHeight : 0;
         }
         window.addEventListener('resize', resize);
         resize();
@@ -417,12 +419,18 @@
         var LOGO_R = 165;
         function safePt(pad) {
             var cx = W / 2, cy = H / 2, x, y, dx, dy;
-            do {
-                x = pad + Math.random() * (W - pad * 2);
-                y = pad + Math.random() * (H - pad * 2);
+            var marginX = Math.min(pad, W / 2);
+            var marginY = Math.min(pad, H / 2);
+            for (var attempt = 0; attempt < 32; attempt++) {
+                x = marginX + Math.random() * (W - marginX * 2);
+                y = marginY + Math.random() * (H - marginY * 2);
                 dx = x - cx; dy = y - cy;
-            } while (dx * dx + dy * dy < LOGO_R * LOGO_R);
-            return { x: x, y: y };
+                if (dx * dx + dy * dy >= LOGO_R * LOGO_R) {
+                    return { x: x, y: y };
+                }
+            }
+            // Hidden or very small panels may have no point outside the logo circle.
+            return { x: cx, y: cy };
         }
 
         function PortalEvent() {
@@ -584,6 +592,14 @@
         var lastTime = 0;
 
         function animate(now) {
+            // The left panel is hidden below the md breakpoint; wait for a usable size.
+            if (!(W > 0 && H > 0)) {
+                events.length = 0;
+                nextSpawn = 0;
+                lastTime = 0;
+                requestAnimationFrame(animate);
+                return;
+            }
             var delta = lastTime ? Math.min(now - lastTime, 50) : 16.67;
             lastTime = now;
 
