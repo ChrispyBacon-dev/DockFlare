@@ -86,6 +86,8 @@ CF_ACCESS_CLIENT_ID=
 CF_ACCESS_CLIENT_SECRET=
 ```
 
+> **Note:** The master's `CLOUDFLARED_EDGE_IP_VERSION` setting applies only to the connector managed by the DockFlare master. Agent-hosted cloudflared connectors are not covered by that setting yet and continue to use cloudflared's default edge IP selection.
+
 Minimal `docker-compose.yml` on the agent host:
 
 ```yaml

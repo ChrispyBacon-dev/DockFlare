@@ -4,11 +4,15 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.1.7] - 2026-12-27
 
+### Added
+- **Managed cloudflared edge IP selection:** Added optional `CLOUDFLARED_EDGE_IP_VERSION` (`"4"`, `"6"`, `"auto"`, or unset) for the master-managed cloudflared connector, passed to the container as `TUNNEL_EDGE_IP_VERSION`. DockFlare detects changes or removal and recreates the managed container; invalid values leave the existing connector untouched, and External Mode ignores the setting. Agent-hosted cloudflared connectors are not covered yet. Thanks [@venku122](https://github.com/venku122) ([#413](https://github.com/ChrispyBacon-dev/DockFlare/pull/413)).
+
 ### Security
 - **Fail-closed Access policy provisioning:** Missing, empty, or unresolvable Access groups now raise a resolution error instead of silently dropping protection. Existing Access applications are left untouched when policy resolution fails, external/Cloudflare-owned groups require verified reusable policy references, and legacy `bypass`/`authenticate` labels no longer delete an existing Access application when migration is not possible. Rules that require an Access application are withheld from tunnel ingress until the application exists; manual UI/API creation and edits are refused (or rolled back) if the Access application cannot be created.
 - **Cloudflare-owned reusable policies are read-only:** External policies are referenced and refreshed only by verified policy ID and are never overwritten from a local snapshot or adopted by name. Imports skip unlinked or colliding groups, and the UI, edit/delete routes, and policy helpers refuse to modify or delete external and system policies.
 - **Access policy override tracking:** UI overrides now record whether a rule requires an Access application, revert operations clear that requirement, and manual rule creation/edits keep the requirement in sync with the selected policy. Ingress eligibility is refreshed when the policy override changes it.
 - **Secret redaction in Cloudflare API logs:** Request, response, and error payloads redact secret, token, and password fields before logging, and non-JSON response bodies are no longer written to logs.
+- **Managed connector ownership check:** DockFlare now confirms the `managed-by=dockflare` label before starting, stopping, or replacing its cloudflared container. A same-name container without that label is left untouched and reported as a conflict instead of being replaced.
 
 ### Fixed
 - **Reconciliation fault isolation:** Unexpected errors in the reconciliation thread now clear the `in_progress` flag and report a failed status instead of leaving reconciliation stuck. Per-rule Access policy failures are logged and emit a failure notification without aborting the rest of the batch.

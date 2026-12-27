@@ -28,6 +28,8 @@ services:
 
 DockFlare passes the value to [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/#edge-ip-version) as `TUNNEL_EDGE_IP_VERSION`.
 
+**Scope:** This setting currently applies only to the cloudflared container managed by the DockFlare master. Cloudflared containers managed by DockFlare Agents do not receive this value, so their edge IP selection is unchanged. Support for agent-hosted connectors is not included yet.
+
 * `"4"` or `"6"` forces a single IP family without fallback to the other. Before forcing IPv6, verify that the connector's Docker network provides an IPv6 address and a working outbound IPv6 route to Cloudflare. Host IPv6 alone is insufficient.
 * `"auto"` lets cloudflared use DNS address ordering and fall back between families on dual-stack networks.
 * Omit the variable to use the installed cloudflared image's default. An empty or unsupported value causes DockFlare to log an error and leave the existing connector alone.
