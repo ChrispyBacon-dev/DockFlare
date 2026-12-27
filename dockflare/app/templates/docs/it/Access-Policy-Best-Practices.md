@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Best practice ed esempi di policy di accesso
 
 La funzionalità di sicurezza più potente di DockFlare sono i **Gruppi di accesso**. Forniscono un modo centralizzato, riutilizzabile e gestibile per proteggere i tuoi servizi utilizzando Cloudflare Zero Trust.

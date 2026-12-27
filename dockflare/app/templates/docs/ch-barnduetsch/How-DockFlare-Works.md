@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Wie DockFlare funktioniert
 
 DockFlare isch d Brugg zwüsche dim Docker-Host u Cloudflare. Es lost uf Container-Änderige, wertet d `dockflare.*`-Labels uus u verwaltet in dim Name Tunnel, DNS-Iiträg u Access-Richtlinie.

@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Osvedčené postupy pre prístupové politiky a príklady
 
 Najvýkonnejšou bezpečnostnou funkciou DockFlare sú **prístupové skupiny**. Poskytujú centralizovaný, opakovane použiteľný a udržiavateľný spôsob, ako zabezpečiť tvoje služby pomocou Cloudflare Zero Trust.

@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # バックアップと復元
 
 DockFlare 3.0 では完全バックアップアーカイブを利用できます。生データディレクトリに直接触れずに、Master を新しいハードウェアへ移行したり、障害復旧したり、アップグレードの準備を進めたりできます。

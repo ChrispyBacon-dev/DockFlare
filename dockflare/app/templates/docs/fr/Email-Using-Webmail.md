@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Utiliser le Webmail (PWA)
 
 DockFlare inclut un client webmail moderne et responsive qui vous permet de gérer vos e-mails depuis n'importe quel appareil.

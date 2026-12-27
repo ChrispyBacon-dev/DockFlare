@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Cómo funciona DockFlare
 
 DockFlare actúa como puente entre su entorno Docker y la red de Cloudflare, automatizando la publicación segura de servicios en Internet. Supervisa continuamente el host Docker y utiliza la API de Cloudflare para gestionar túneles, registros DNS y políticas de acceso en su nombre.

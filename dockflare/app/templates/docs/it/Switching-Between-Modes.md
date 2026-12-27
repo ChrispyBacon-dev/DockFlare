@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Passaggio da una modalità all'altra
 
 Puoi cambiare DockFlare tra le modalità **Interna** (predefinita) e **Esterna** `cloudflared` in qualsiasi momento. Questa guida spiega il processo per una transizione graduale.

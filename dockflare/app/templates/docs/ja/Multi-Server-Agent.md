@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # DockFlare エージェントとマルチサーバーアーキテクチャ
 
 DockFlare 3.0 では、複数の Docker ホストにまたがって Cloudflare Tunnel を管理できる分散実行モデルが導入されています。DockFlare の **Master** が構成を調整し、軽量な **エージェント** がワークロードのそばで動作して各ホストの `cloudflared` を Master と同期します。
@@ -91,7 +93,7 @@ Agent ホスト上の最小限の `docker-compose.yml`:
 ```yaml
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     environment:

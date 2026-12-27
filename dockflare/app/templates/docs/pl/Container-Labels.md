@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Odniesienie do etykiet kontenerów
 
 DockFlare konfiguruje się głównie za pomocą etykiet Dockera dołączonych do kontenerów. Ta strona zawiera wyczerpujące informacje na temat wszystkich obsługiwanych etykiet.

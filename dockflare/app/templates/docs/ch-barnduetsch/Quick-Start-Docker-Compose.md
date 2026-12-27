@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Schnällstart mit Docker Compose
 
 Die Aaleitig zeigt dr schnäuschti Wäg, wie du DockFlare mit em ghärtete Socket-Proxy u dr rootless Master-Konfiguration lafe lahsch.
@@ -31,7 +33,7 @@ Dr folgend Stack startet dr `docker-socket-proxy`, macht s persistänte Volume m
 ```yaml
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     logging:
@@ -52,7 +54,7 @@ services:
       - dockflare-internal
 
   dockflare-init:
-    image: alpine:3.20
+    image: alpine:3.24
     command: ["sh", "-c", "chown -R ${DOCKFLARE_UID:-65532}:${DOCKFLARE_GID:-65532} /app/data"]
     volumes:
       - dockflare_data:/app/data

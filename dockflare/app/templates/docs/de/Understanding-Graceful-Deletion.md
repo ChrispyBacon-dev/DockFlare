@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Graceful Deletion verstehen
 
 Wenn Sie einen von DockFlare verwalteten Container stoppen, fällt Ihnen vielleicht auf, dass dessen öffentlicher Hostname nicht sofort offline geht. Dies liegt an einem Feature, das als **Graceful Deletion** (sanftes Löschen) bezeichnet wird.

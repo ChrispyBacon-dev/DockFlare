@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # 基本用法（单域）
 
 本指南演示了 DockFlare 最常见的用例：通过公共主机名向互联网公开单个 Docker 容器。
@@ -22,7 +24,7 @@ version: '3.8'
 
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     environment:
@@ -41,7 +43,7 @@ services:
       - dockflare-internal
 
   dockflare-init:
-    image: alpine:3.20
+    image: alpine:3.24
     command: ["sh", "-c", "chown -R 65532:65532 /app/data"]
     volumes:
       - dockflare_data:/app/data

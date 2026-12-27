@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Modo externo `cloudflared`
 
 DockFlare proporciona un "Modo `cloudflared` externo" avanzado para los usuarios que desean administrar el agente `cloudflared` ellos mismos.

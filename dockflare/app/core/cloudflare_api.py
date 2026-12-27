@@ -53,6 +53,23 @@ def _serialize_zone_inventory(func):
             return func(*args, **kwargs)
     return wrapped
 
+def _redact_api_log_data(value):
+    """Remove credential values before an API payload is written to logs."""
+    if isinstance(value, dict):
+        redacted = {}
+        for key, item in value.items():
+            normalized = str(key).lower().replace("-", "_")
+            if ("secret" in normalized or "password" in normalized
+                    or normalized in {"token", "access_token", "refresh_token", "api_key", "authorization", "credential"}):
+                redacted[key] = "[REDACTED]"
+            else:
+                redacted[key] = _redact_api_log_data(item)
+        return redacted
+    if isinstance(value, list):
+        return [_redact_api_log_data(item) for item in value]
+    return value
+
+
 def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=True):
 
     url = f"{config.CF_API_BASE_URL}{endpoint}"
@@ -62,9 +79,9 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
         if json_data:
 
             try:
-                log_data = json.dumps(json_data)
+                log_data = json.dumps(_redact_api_log_data(json_data))
             except TypeError:
-                log_data = str(json_data) 
+                log_data = "[unserializable request payload]"
             logging.debug(f"CF API Request Data: {log_data[:500]}")
             
         response = requests.request(
@@ -83,7 +100,8 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
         
         try:
             response_data = response.json()
-            logging.debug(f"CF API Response Body (first 500 chars): {str(response_data)[:500]}")
+            safe_response = _redact_api_log_data(response_data)
+            logging.debug(f"CF API Response Body (first 500 chars): {str(safe_response)[:500]}")
             
             if isinstance(response_data, dict) and 'success' in response_data:
                 if response_data['success']:
@@ -95,18 +113,18 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
                         error_msg = f"API Error: {cf_errors[0].get('message', 'Unknown error')}"
                         error_code = cf_errors[0].get('code')
                     else:
-                        error_msg = f"API reported failure but no error details provided. Response: {response_data}"
+                        error_msg = f"API reported failure but no error details provided. Response: {safe_response}"
                     if log_errors:
-                        logging.error(f"CF API Request Failed ({method} {url}): {error_msg} - Full Errors: {cf_errors}")
+                        logging.error(f"CF API Request Failed ({method} {url}): {error_msg} - Full Errors: {_redact_api_log_data(cf_errors)}")
                     api_exception = requests.exceptions.RequestException(error_msg, response=response)
                     api_exception.cf_error_code = error_code
                     raise api_exception
             else:
-                logging.warning(f"CF API response for {method} {url} was valid JSON but missing 'success' field. Status: {response.status_code}. Body: {str(response_data)[:200]}")
+                logging.warning(f"CF API response for {method} {url} was valid JSON but missing 'success' field. Status: {response.status_code}. Body: {str(safe_response)[:200]}")
                 raise requests.exceptions.RequestException(f"Unexpected JSON response format from API. Status: {response.status_code}", response=response)
 
         except json.JSONDecodeError:
-            logging.error(f"CF API response for {method} {url} was not valid JSON. Status: {response.status_code}. Body: {response.text[:200]}")
+            logging.error(f"CF API response for {method} {url} was not valid JSON. Status: {response.status_code}.")
             raise requests.exceptions.RequestException(f"Invalid JSON response from API. Status: {response.status_code}", response=response)
             
     except requests.exceptions.RequestException as e:
@@ -122,11 +140,11 @@ def cf_api_request(method, endpoint, json_data=None, params=None, log_errors=Tru
                              e.cf_error_code = cf_errors[0].get('code')
                         log_error_msg += f" - API Details: {cf_errors[0].get('message', 'Unknown error')}"
                     else:
-                        log_error_msg += f" - HTTP {e.response.status_code} - Response Text (first 100): {e.response.text[:100]}"
+                        log_error_msg += f" - HTTP {e.response.status_code}"
                     if log_errors:
-                        logging.error(f"CF API Error Response Body: {error_data}")
+                        logging.error(f"CF API Error Response Body: {_redact_api_log_data(error_data)}")
                 except (ValueError, AttributeError, json.JSONDecodeError):
-                    log_error_msg += f" - HTTP {e.response.status_code} - Response Text (first 100): {e.response.text[:100]}"
+                    log_error_msg += f" - HTTP {e.response.status_code}"
             if log_errors:
                 logging.error(log_error_msg)
         raise

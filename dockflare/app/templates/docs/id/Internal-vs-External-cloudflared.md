@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # `cloudflared` Internal vs Eksternal
 
 DockFlare dapat berjalan dalam dua mode untuk mengelola agent `cloudflared`, yaitu perangkat lunak yang membuat koneksi persisten antara server Anda dan jaringan Cloudflare. Memahami dua mode ini penting untuk memilih setup yang tepat.

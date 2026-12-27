@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # DockFlare の仕組み
 
 DockFlare は、Docker 環境と Cloudflare ネットワークの間に立つブリッジとして機能し、サービスを安全にインターネットへ公開する作業を自動化します。Docker ホストを継続的に監視し、Cloudflare API を使ってトンネル、DNS レコード、Access ポリシーを管理します。

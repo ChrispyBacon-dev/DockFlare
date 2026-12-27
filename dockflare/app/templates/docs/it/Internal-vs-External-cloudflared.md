@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Interno ed esterno `cloudflared`
 
 DockFlare può funzionare in due modalità per gestire l'agente `cloudflared`, che è il pezzo di software che crea effettivamente la connessione persistente tra il tuo server e la rete Cloudflare. Comprendere queste due modalità è fondamentale per scegliere la configurazione giusta per il proprio ambiente.

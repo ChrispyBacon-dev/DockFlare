@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Používanie webmailu (PWA)
 
 DockFlare obsahuje moderného, responzívneho webmailového klienta, ktorý ti umožní spravovať e-maily z akéhokoľvek zariadenia.

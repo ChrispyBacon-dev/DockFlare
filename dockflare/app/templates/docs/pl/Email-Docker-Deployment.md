@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Wdrożenie Docker (profil poczty e-mail)
 
 Pakiet poczty e-mail DockFlare składa się z dwóch dodatkowych mikroserwisów: **Mail Manager** i **Webmail PWA**. Usługi te są opcjonalne i zarządzane za pomocą **profili** Docker Compose.

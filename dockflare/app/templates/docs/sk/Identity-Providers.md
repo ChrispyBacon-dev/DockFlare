@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Poskytovatelia identity
 
 > **📌 Dôležité:** Táto príručka je o konfigurácii **poskytovateľov identity pre Cloudflare Access politiky** na ochranu tvojich služieb/aplikácií. Ak chceš nastaviť OAuth/OIDC pre **prihlásenie do webového rozhrania DockFlare**, pozri radšej [Nastavenie poskytovateľa OAuth](help/OAuth-Provider-Setup.md).

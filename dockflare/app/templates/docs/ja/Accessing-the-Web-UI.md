@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 管理画面へのアクセス
 
 DockFlare コンテナが正常に起動したら、管理画面にアクセスして設定を管理し、トンネルの状態を確認し、入口ルールを手動で構成できます。

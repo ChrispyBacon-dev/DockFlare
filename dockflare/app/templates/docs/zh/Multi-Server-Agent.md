@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # DockFlare 代理与多服务器架构
 
 DockFlare 3.0 引入了分布式执行模型，让您能够跨多台 Docker 主机统一管理 Cloudflare 隧道。DockFlare **主控端（Master）** 负责协调配置，而轻量级 **代理端（Agent）** 则部署在各个工作负载所在的主机上，并保持本机 `cloudflared` 实例与主控端同步。
@@ -91,7 +93,7 @@ CF_ACCESS_CLIENT_SECRET=
 ```yaml
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     environment:

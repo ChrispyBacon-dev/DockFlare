@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Gestion des zones DNS
 
 DockFlare est capable de gérer les enregistrements DNS sur plusieurs domaines (zones Cloudflare) au sein du même compte Cloudflare. Cela vous permet d'exécuter des services sur `service-a.domain-one.com` et `service-b.another-domain.org` à partir de la même instance DockFlare.

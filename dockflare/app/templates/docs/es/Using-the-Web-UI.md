@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Uso de la interfaz web
 
 La interfaz web de DockFlare es una herramienta potente para administrar, supervisar y configurar sus servicios. Proporciona una experiencia clara para tareas que van más allá de la simple configuración mediante etiquetas de Docker.

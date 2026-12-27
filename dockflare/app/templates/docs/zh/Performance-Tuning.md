@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # 性能调整
 
 对于绝大多数用户来说，DockFlare 的默认设置提供了性能和资源利用率的良好平衡。但是，在非常大或高度动态的环境中，您可能会受益于调整一些与性能相关的高级参数。

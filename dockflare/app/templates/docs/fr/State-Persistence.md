@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Persistance de l'état
 
 DockFlare est une application avec état. Il doit garder une trace des services qu'il gère, des remplacements de l'interface utilisateur et d'autres détails de configuration. Cet état est conservé sur le disque pour garantir que votre configuration ne soit pas perdue si le conteneur DockFlare est redémarré ou recréé.

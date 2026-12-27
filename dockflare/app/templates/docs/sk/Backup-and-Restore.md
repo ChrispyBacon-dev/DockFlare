@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Záloha a obnovenie
 
 DockFlare 3.0 zavádza kompletný zálohovací archív, takže môžeš presunúť hlavný server na nový hardvér, zotaviť sa z poruchy alebo pripraviť aktualizácie bez toho, aby si sa dotkol surového dátového adresára.

@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # E-Mail-Voraussetzungen & Einrichtung
 
 Bevor Sie die E-Mail-Suite aktivieren, stellen Sie sicher, dass Ihre Umgebung und Ihr Cloudflare-Konto korrekt konfiguriert sind.

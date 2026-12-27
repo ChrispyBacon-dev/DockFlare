@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Gestión de buzones y cuotas
 
 La tarjeta **Gestión de buzones** en la página de Correo electrónico es donde controla quién puede recibir correo y cuánto almacenamiento se le permite usar.

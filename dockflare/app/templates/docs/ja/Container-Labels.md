@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # コンテナラベルのリファレンス
 
 DockFlare は主に、コンテナに付与した Docker ラベルで構成します。このページでは、サポートされているラベルをまとめて説明します。

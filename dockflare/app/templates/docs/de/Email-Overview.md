@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # E-Mail-Suite – Überblick
 
 DockFlare Email ist ein vollständig selbst gehostetes, souveränes E-Mail-System, das auf Ihrer bestehenden DockFlare-Infrastruktur aufbaut. Es bietet den Komfort cloudbasierter E-Mail-Dienste bei gleichzeitiger Wahrung von Datenschutz und Kontrolle.

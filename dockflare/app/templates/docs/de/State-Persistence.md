@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Persistenter Status
 
 DockFlare ist eine zustandsbehaftete Anwendung. Sie muss die verwalteten Dienste, UI-Overrides und weitere Konfigurationsdetails nachverfolgen. Dieser Zustand wird auf der Festplatte gespeichert, damit Ihre Konfiguration beim Neustart oder bei einer Neuerstellung des DockFlare-Containers nicht verloren geht.

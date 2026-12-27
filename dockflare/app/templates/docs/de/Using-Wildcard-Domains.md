@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Verwendung von Wildcard-Domains
 
 DockFlare unterstützt die Verwendung von Wildcard-Domains (z.B. `*.example.com`), um den Datenverkehr für mehrere Subdomains an einen einzigen Dienst weiterzuleiten. Dies ist besonders nützlich für Anwendungen, die dynamische Subdomains verarbeiten, wie mandantenfähige Dienste oder persönliche Dashboards wie Heimdall.

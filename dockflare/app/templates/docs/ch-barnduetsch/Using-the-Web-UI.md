@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Web UI bruuche
 
 D DockFlare Web UI git dr d volle Kontroll über dini Ingress-Regle, Zuegriffsrichtlinie, Tunnel u Systemiistellige. S meischte chasch zwar über Docker-Labels steuere, aber i dr Web UI chasch Sache prüefe, manuell aapasse u Problem schnäll analysiere.

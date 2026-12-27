@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Monitoring mit Prometheus & Grafana
 
 Dr vo DockFlare verwaltete `cloudflared`-Agent cha e ganzi Reihe Metrike im Prometheus-Format usgäh. Wänn du die sammelsch u visualisierisch, gsehsch meh über Traffic, Latenz u Fehlerrate vo dine Tunnel.

@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 调试和日志
 
 在对 DockFlare 问题进行故障排除时，您的主要工具是 DockFlare 容器及其托管 `cloudflared` 代理生成的日志。

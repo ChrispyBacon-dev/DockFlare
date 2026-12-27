@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Monitoring: Prometheus a Grafana
 
 Agent `cloudflared`, ktorého DockFlare spravuje, dokáže vystaviť širokú škálu výkonnostných a stavových metrík vo formáte Prometheus. Zberom a vizualizáciou týchto metrík získaš cenný prehľad o prevádzke, latencii a chybovosti svojho tunela.

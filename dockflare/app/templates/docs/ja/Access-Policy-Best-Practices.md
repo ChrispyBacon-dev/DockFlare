@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # アクセスポリシーのベストプラクティスと例
 
 DockFlare の中核となるセキュリティ機能が **Access Groups** です。Cloudflare Zero Trust を使ってサービスを保護するための、集中管理できて再利用しやすい仕組みです。

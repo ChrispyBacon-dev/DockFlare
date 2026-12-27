@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v3.1.7] - 2026-12-27
+
+### Added
+- **Managed cloudflared edge IP selection:** Added optional `CLOUDFLARED_EDGE_IP_VERSION` (`"4"`, `"6"`, `"auto"`, or unset) for the master-managed cloudflared connector, passed to the container as `TUNNEL_EDGE_IP_VERSION`. DockFlare detects changes or removal and recreates the managed container; invalid values leave the existing connector untouched, and External Mode ignores the setting. Agent-hosted cloudflared connectors are not covered yet. Thanks [@venku122](https://github.com/venku122) ([#413](https://github.com/ChrispyBacon-dev/DockFlare/pull/413)).
+
+### Security
+- **Fail-closed Access policy provisioning:** Missing, empty, or unresolvable Access groups now raise a resolution error instead of silently dropping protection. Existing Access applications are left untouched when policy resolution fails, external/Cloudflare-owned groups require verified reusable policy references, and legacy `bypass`/`authenticate` labels no longer delete an existing Access application when migration is not possible. Rules that require an Access application are withheld from tunnel ingress until the application exists; manual UI/API creation and edits are refused (or rolled back) if the Access application cannot be created.
+- **Cloudflare-owned reusable policies are read-only:** External policies are referenced and refreshed only by verified policy ID and are never overwritten from a local snapshot or adopted by name. Imports skip unlinked or colliding groups, and the UI, edit/delete routes, and policy helpers refuse to modify or delete external and system policies.
+- **Access policy override tracking:** UI overrides now record whether a rule requires an Access application, revert operations clear that requirement, and manual rule creation/edits keep the requirement in sync with the selected policy. Ingress eligibility is refreshed when the policy override changes it.
+- **Secret redaction in Cloudflare API logs:** Request, response, and error payloads redact secret, token, and password fields before logging, and non-JSON response bodies are no longer written to logs.
+- **Managed connector ownership check:** DockFlare now confirms the `managed-by=dockflare` label before starting, stopping, or replacing its cloudflared container. A same-name container without that label is left untouched and reported as a conflict instead of being replaced.
+
+### Fixed
+- **Reconciliation fault isolation:** Unexpected errors in the reconciliation thread now clear the `in_progress` flag and report a failed status instead of leaving reconciliation stuck. Per-rule Access policy failures are logged and emit a failure notification without aborting the rest of the batch.
+- **Broken v2 API responses:** Removed trailing commas from several `return jsonify(...)` statements that made endpoints return a single-element tuple and respond with HTTP 500, including agent start/stop, manual-rule deletion, force deletion, and Access policy updates.
+- **Login page freeze on mobile:** Fixed the infinite loop in the decorative portal canvas's `safePt()` when the panel is hidden below the `md` breakpoint, which hung the main thread and left the login page blank. The animation now waits until the canvas has a usable size, bounds point sampling, and resumes after resize or orientation changes ([#405](https://github.com/ChrispyBacon-dev/DockFlare/issues/405)).
+
+### Changed
+- **Security dependency refresh (DockFlare):** Authlib 1.10.0, PyJWT 2.15.1, cryptography 51.0.1, urllib3 2.8.1, Werkzeug 3.1.9, pymdown-extensions 11.0.1, plus pinned transitive certifi 2026.11.20, idna 3.22, and oauthlib 4.0.1. `dockflare/requirements.txt` was regenerated with pip-compile; `pip-audit` reports no known vulnerabilities.
+- **Security dependency refresh (mail-manager and agent):** mail-manager now pins PyJWT 2.15.1 and cryptography 51.0.1; its `pip-audit` result is clean. Agent requirements were already clean and are unchanged, and its test suite now runs successfully on Python 3.13.
+- **Webmail dependency refresh:** Axios 1.23.0, DOMPurify 3.5.2, and Vite 8.4.6, with refreshed overrides for follow-redirects 1.16.3, brace-expansion 5.1.6, source-map-js 1.3.0, postcss-selector-parser 6.1.6, cross-spawn 7.1.1, fast-uri 3.1.9, semver 6.3.2, serialize-javascript 7.1.3, and terser 5.51.4. The production `npm audit` is clean; four remaining moderate advisories are dev/build-only in the workbox `glob`/`minimatch` chain and are not included in the served bundle.
+- **DockFlare CSS toolchain overrides:** Updated brace-expansion to 5.1.6 and added source-map-js 1.3.0 and postcss-selector-parser 6.1.6 overrides; the full `npm audit` is clean.
+- **Container base images:** DockFlare's CSS build stage moves from Node 20 (EOL) to `node:24-alpine`, and its runtime and mail-manager move to `python:3.13.18-slim`; the agent moves from Python 3.11.6 to `python:3.13.18-slim`; webmail moves from EOL `nginx:1.27-alpine` to `nginx:1.30-alpine`. Generated deploy snippets, installers, compose files, and docs now use `tecnativa/docker-socket-proxy:3.4` and `alpine:3.24`.
+- **Help documentation:** Updated the English Access Policy help pages for read-only external/system policies, one-way policy ownership, and fail-closed ingress behavior. Non-English help pages now show an English notice that their translations are outdated and updated translations are still to come.
+
 ## [v3.1.6] - 2026-09-19
 
 ### Fixed

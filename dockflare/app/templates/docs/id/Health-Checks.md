@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Health Check
 
 DockFlare menyediakan endpoint health check khusus yang bisa digunakan dengan mekanisme health check bawaan Docker. Dengan begitu, Docker dapat memantau kesehatan aplikasi DockFlare dan merestartnya otomatis jika tidak responsif.

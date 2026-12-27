@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Utilizzo di più domini (etichette indicizzate)
 
 DockFlare fornisce una potente funzionalità chiamata **etichette indicizzate** che ti consente di definire più regole ingress indipendenti per un singolo container. Ciò è particolarmente utile quando desideri esporre porte o percorsi diversi dello stesso servizio su nomi host pubblici diversi.

@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Najlepsze praktyki i przykłady zasad dostępu
 
 Najpotężniejszą funkcją zabezpieczeń DockFlare są **Grupy dostępu**. Zapewniają scentralizowany, możliwy do ponownego użycia i łatwy w utrzymaniu sposób zabezpieczania usług za pomocą Cloudflare Zero Trust.

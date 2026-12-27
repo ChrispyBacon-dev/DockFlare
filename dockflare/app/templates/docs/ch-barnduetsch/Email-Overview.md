@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # E-Mail-Suite – Überblick
 
 DockFlare Email isch es vollständig sälber ghoschtetets, souvräns E-Mail-System, wo uf dim bestehende DockFlare-Infrastruktur ufbaut. Es isch dazue designt, d Bequemlichkeit vo cloudbasierte E-Mail mit em Dateschutz u de Kontrolle vom Sälber-Hoschte z verbinde.

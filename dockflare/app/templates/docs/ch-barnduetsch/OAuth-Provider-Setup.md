@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 ## OAuth-Provider iirichte
 
 > **📌 Wichtig:** Da geit s um d **DockFlare Web UI-Aamäldig**. Wänn du OAuth/OIDC für **Cloudflare Access Policies** iirichte wotsch, zum dini Dienscht z schütze, lueg besser [Identitätsanbieter](Identity-Providers.md) aa.

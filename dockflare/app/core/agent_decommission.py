@@ -817,8 +817,8 @@ def serialize_operation(operation):
         plan = operation.get("host_cleanup_plan") or {}
         images = [
             _valid_image_reference(plan.get("agent_image")),
-            "tecnativa/docker-socket-proxy:v0.4.1",
-            "alpine:3.20",
+            "tecnativa/docker-socket-proxy:3.4",
+            "alpine:3.24",
             _valid_image_reference(plan.get("cloudflared_image")),
         ]
         image_args = " ".join(value for value in images if value)

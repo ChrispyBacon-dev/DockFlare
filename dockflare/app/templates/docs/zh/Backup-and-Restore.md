@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # 备份与恢复
 
 DockFlare 3.0 引入了完整备份归档，因此您可以将主控端迁移到新硬件、在发生故障后恢复，或在不直接操作原始数据目录的情况下准备升级。

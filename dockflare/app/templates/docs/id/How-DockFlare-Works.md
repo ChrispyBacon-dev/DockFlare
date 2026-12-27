@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Cara Kerja DockFlare
 
 DockFlare bertindak sebagai jembatan antara environment Docker Anda dan jaringan Cloudflare, mengotomatisasi proses mengekspos layanan ke internet dengan aman. DockFlare terus memantau host Docker Anda dan memakai Cloudflare API untuk mengelola Tunnel, DNS record, dan Access Policy atas nama Anda.

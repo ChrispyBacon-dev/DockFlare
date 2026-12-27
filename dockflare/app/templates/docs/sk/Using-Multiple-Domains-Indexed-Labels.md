@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Použitie viacerých domén (indexované labely)
 
 DockFlare ponúka výkonnú funkciu nazvanú **indexované labely**, ktorá ti umožní definovať pre jeden kontajner viacero nezávislých ingress pravidiel. Hodí sa to najmä vtedy, keď chceš vystaviť rôzne porty alebo cesty tej istej služby na rôznych verejných hostname.

@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Postfach- & Quota-Verwaltig
 
 D Charte **Postfachverwaltig** uf de E-Mail-Syte isch de Ort, wo du kontrolliersch, wer E-Mails empfange chan u wievil Spycher erlaubt isch.

@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Interner vs. Externer `cloudflared`
 
 DockFlare kann in zwei Modi betrieben werden, um den `cloudflared`-Agenten zu verwalten, also die Softwarekomponente, die tatsächlich die dauerhafte Verbindung zwischen Ihrem Server und dem Cloudflare-Netzwerk herstellt. Das Verständnis dieser beiden Modi ist entscheidend für die Wahl des richtigen Setups für Ihre Umgebung.

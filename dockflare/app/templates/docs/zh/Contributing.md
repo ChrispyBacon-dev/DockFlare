@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # 为 DockFlare 做出贡献
 
 首先，感谢您考虑为 DockFlare 做出贡献！社区贡献非常有价值。本文档提供了一些贡献指南。

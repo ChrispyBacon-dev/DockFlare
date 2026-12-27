@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # クイックスタート (Docker Compose)
 
 このガイドでは、強化された socket proxy と rootless Master 構成で DockFlare を最短で起動する手順を説明します。
@@ -31,7 +33,7 @@ bash <(curl -fsSL https://dockflare.app/install.sh)
 ```yaml
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     logging:
@@ -52,7 +54,7 @@ services:
       - dockflare-internal
 
   dockflare-init:
-    image: alpine:3.20
+    image: alpine:3.24
     command: ["sh", "-c", "chown -R ${DOCKFLARE_UID:-65532}:${DOCKFLARE_GID:-65532} /app/data"]
     volumes:
       - dockflare_data:/app/data

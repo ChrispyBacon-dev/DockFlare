@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Leistungsoptimierung (Performance Tuning)
 
 Für die überwältigende Mehrheit der Benutzer bieten die Standardeinstellungen von DockFlare eine exzellente Balance aus Leistung und Ressourcennutzung. In sehr großen oder hochdynamischen Umgebungen können Sie jedoch davon profitieren, einige der erweiterten leistungsspezifischen Parameter abzustimmen.

@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # 使用通配符域
 
 DockFlare 支持使用通配符域（例如 `*.example.com`）将多个子域的流量路由到单个服务。这对于处理动态子域的应用程序特别有用，例如多租户服务或 Heimdall 等个人仪表板。

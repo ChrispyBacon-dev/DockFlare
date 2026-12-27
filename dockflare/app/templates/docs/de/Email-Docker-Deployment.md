@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Docker-Deployment (E-Mail-Profil)
 
 Die DockFlare E-Mail-Suite besteht aus zwei zusätzlichen Microservices: dem **Mail Manager** und dem **Webmail PWA**. Diese Dienste sind optional und werden über Docker Compose **Profile** verwaltet.

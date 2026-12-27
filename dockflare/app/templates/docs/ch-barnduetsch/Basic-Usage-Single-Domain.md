@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Grundlag vom Bruuch (einzeli Domain)
 
 Da Leitfade zeigt dr tüüpschti Use Case: E einzelne Docker-Container über en öffentliche Hostname erreichbar mache.
@@ -22,7 +24,7 @@ version: '3.8'
 
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     environment:
@@ -41,7 +43,7 @@ services:
       - dockflare-internal
 
   dockflare-init:
-    image: alpine:3.20
+    image: alpine:3.24
     command: ["sh", "-c", "chown -R 65532:65532 /app/data"]
     volumes:
       - dockflare_data:/app/data

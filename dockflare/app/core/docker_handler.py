@@ -38,7 +38,7 @@ from app.core.tunnel_manager import update_cloudflare_config
 from app.core.cloudflare_api import create_cloudflare_dns_record, get_account_zone_inventory, resolve_account_zone
 from app.core.zone_resolver import ZoneResolutionError, normalize_dns_name
 from app.core.access_manager import handle_access_policy_from_labels
-from app.core.utils import get_rule_key, get_source_rule_key, get_label, normalize_access_group_value
+from app.core.utils import get_rule_key, get_source_rule_key, get_label, normalize_access_group_value, requires_access_application
 from app.core import notification_manager
 
 def is_valid_hostname(hostname):
@@ -132,7 +132,7 @@ def process_container_start(container_obj):
                     default_access_policy_type_label = None
                 else:
                     logging.warning(f"DOCKER_HANDLER: Cannot migrate 'dockflare.access.policy=authenticate' for {container_name_val}. Cloudflare account email not available. Skipping access policy creation. Use 'dockflare.access.group=<group>' instead.")
-                    default_access_policy_type_label = None
+                    # Keep the requested policy so ingress stays blocked until it can be applied.
 
             if default_access_groups:
                 default_access_group = [gid.strip() for gid in default_access_groups.split(',')]
@@ -216,7 +216,7 @@ def process_container_start(container_obj):
                         access_policy_type_indexed = None
                     else:
                         logging.warning(f"DOCKER_HANDLER: Cannot migrate 'dockflare.{index}.access.policy=authenticate' for {container_name_val}. Cloudflare account email not available. Skipping access policy creation. Use 'dockflare.{index}.access.group=<group>' instead.")
-                        access_policy_type_indexed = None
+                        # Keep the requested policy so ingress stays blocked until it can be applied.
                         access_group_indexed = None
                 else:
                     if access_groups_indexed:
@@ -411,6 +411,11 @@ def process_container_start(container_obj):
                             rule_data_changed = True
 
                         existing_rule["source"] = "docker"
+                        if not existing_rule.get("access_policy_ui_override", False):
+                            required = requires_access_application(config_item)
+                            if bool(existing_rule.get("access_policy_required")) != required:
+                                existing_rule["access_policy_required"] = required
+                                rule_data_changed = True
                         if master_tunnel_id and existing_rule.get("tunnel_id") != master_tunnel_id:
                             existing_rule["tunnel_id"] = master_tunnel_id
                             rule_data_changed = True
@@ -432,7 +437,7 @@ def process_container_start(container_obj):
                         tunnel_fields = (
                             "hostname", "path", "service", "zone_id", "no_tls_verify",
                             "origin_server_name", "http_host_header", "http2_origin",
-                            "disable_chunked_encoding", "match_sni_to_host", "tunnel_id",
+                            "disable_chunked_encoding", "match_sni_to_host", "tunnel_id", "access_policy_required",
                         )
                         requires_tunnel_update = (
                             original_existing_rule_for_comparison.get("status") != existing_rule.get("status")
@@ -465,6 +470,7 @@ def process_container_start(container_obj):
                             "disable_chunked_encoding": disable_chunked_encoding_from_item,
                             "match_sni_to_host": match_sni_to_host_from_item,
                             "access_app_id": None,
+                            "access_policy_required": requires_access_application(config_item),
                             "access_policy_type": None,
                             "access_app_config_hash": None,
                             "access_policy_ui_override": False,
@@ -522,6 +528,7 @@ def process_container_start(container_obj):
 
             if policy_state_changed:
                 state_changed_locally_for_this_container = True
+                needs_tunnel_config_update_for_this_container = True
 
             logging.info(f"DOCKER_HANDLER_END_CONTAINER_LOOP: For {container_name_val}. state_changed={state_changed_locally_for_this_container}, tunnel_update={needs_tunnel_config_update_for_this_container}.")
 

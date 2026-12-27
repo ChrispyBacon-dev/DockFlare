@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Manajemen Mailbox & Kuota
 
 Kartu **Mailbox Management** di halaman Email adalah tempat Anda mengontrol siapa yang dapat menerima email dan berapa banyak penyimpanan yang diizinkan.

@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Verwendung mehrerer Domains (Indexierte Labels)
 
 DockFlare bietet eine leistungsstarke Funktion namens **indexierte Labels**, mit der Sie mehrere unabhängige Ingress-Regeln für einen einzigen Container definieren können. Dies ist besonders nützlich, wenn Sie verschiedene Ports oder Pfade desselben Dienstes unter verschiedenen öffentlichen Hostnamen bereitstellen möchten.

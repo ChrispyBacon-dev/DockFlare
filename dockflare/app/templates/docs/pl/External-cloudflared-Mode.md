@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Tryb zewnętrzny `cloudflared`
 
 DockFlare zapewnia zaawansowany „zewnętrzny tryb `cloudflared`” dla użytkowników, którzy chcą samodzielnie zarządzać agentem `cloudflared`.

@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Mantenimiento y solución de problemas
 
 DockFlare Email está diseñado para requerir poco mantenimiento, pero comprender cómo manejar las copias de seguridad y los problemas comunes es importante para la fiabilidad a largo plazo.

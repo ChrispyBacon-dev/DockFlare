@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Gestion des boîtes mail et des quotas
 
 La carte **Gestion des boîtes mail** sur la page E-mail vous permet de contrôler qui peut recevoir des e-mails et quelle quantité de stockage chacun peut utiliser.

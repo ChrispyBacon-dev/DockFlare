@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Utilisation de domaines génériques
 
 DockFlare prend en charge l'utilisation de domaines génériques (par exemple, `*.example.com`) pour acheminer le trafic de plusieurs sous-domaines vers un seul service. Ceci est particulièrement utile pour les applications qui gèrent des sous-domaines dynamiques, tels que les services multi-tenants ou les tableaux de bord personnels comme Heimdall.

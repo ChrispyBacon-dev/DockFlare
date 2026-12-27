@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # 内部と外部 `cloudflared`
 
 DockFlare は `cloudflared` エージェントを管理するために 2 つのモードで動作できます。`cloudflared` は、サーバーと Cloudflare ネットワークの間に永続接続を確立するソフトウェアです。2 つのモードの違いを理解することが、環境に合ったセットアップを選ぶポイントになります。

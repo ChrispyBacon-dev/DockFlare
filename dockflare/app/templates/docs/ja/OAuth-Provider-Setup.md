@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 ## OAuth プロバイダーのセットアップ
 
 > **📌 重要:** このガイドは、**DockFlare 管理画面の認証**を設定するためのものです。サービスを保護するために **Cloudflare Access ポリシー** 用の OAuth/OIDC を構成したい場合は、代わりに [アイデンティティプロバイダー](Identity-Providers.md) を参照してください。

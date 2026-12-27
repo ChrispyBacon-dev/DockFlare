@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # DockFlare 的工作原理
 
 DockFlare 充当 Docker 环境与 Cloudflare 网络之间的桥梁，自动化完成将服务安全暴露到互联网的过程。它会持续监控您的 Docker 主机，并通过 Cloudflare API 代您管理隧道、DNS 记录和 Access 策略。

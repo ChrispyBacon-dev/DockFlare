@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Gambaran Umum Email Suite
 
 DockFlare Email adalah sistem email berdaulat yang sepenuhnya self-hosted, dibangun di atas infrastruktur DockFlare yang sudah ada. Dirancang untuk memberikan kemudahan email berbasis cloud sekaligus menjaga privasi dan kendali penuh atas data Anda.

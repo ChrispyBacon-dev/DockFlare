@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Backup e ripristino
 
 DockFlare 3.0 introduce un archivio di backup completo, così puoi spostare un Master su nuovo hardware, ripristinarlo dopo un guasto o preparare un aggiornamento senza dover intervenire direttamente sulla directory dei dati grezzi.

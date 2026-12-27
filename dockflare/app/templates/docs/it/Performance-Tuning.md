@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Ottimizzazione delle prestazioni
 
 Per la stragrande maggioranza degli utenti, le impostazioni predefinite di DockFlare forniscono un buon equilibrio tra prestazioni e utilizzo delle risorse. Tuttavia, in ambienti molto grandi o altamente dinamici, potresti trarre vantaggio dall'ottimizzazione di alcuni parametri avanzati relativi alle prestazioni.

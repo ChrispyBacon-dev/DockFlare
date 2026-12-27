@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Accéder à l'interface web
 
 Une fois le conteneur DockFlare démarré correctement, vous pouvez accéder à l'interface web pour gérer vos paramètres, consulter l'état de vos tunnels et configurer manuellement les règles d'ingress.

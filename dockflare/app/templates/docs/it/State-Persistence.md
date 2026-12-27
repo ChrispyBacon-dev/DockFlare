@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Persistenza dello stato
 
 DockFlare è un'applicazione con stato. Deve tenere traccia dei servizi gestiti, delle sostituzioni applicate dall'interfaccia web e di altri dettagli di configurazione. Questo stato viene salvato sul disco per garantire che la configurazione non venga persa se il container DockFlare viene riavviato o ricreato.

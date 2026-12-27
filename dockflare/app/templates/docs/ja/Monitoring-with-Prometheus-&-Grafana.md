@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Prometheus と Grafana によるモニタリング
 
 DockFlare が管理する `cloudflared` Agent は、さまざまなパフォーマンス/ヘルス指標を Prometheus 形式で公開できます。これらを収集して可視化することで、トンネルのトラフィック、遅延、エラー率などを把握できます。

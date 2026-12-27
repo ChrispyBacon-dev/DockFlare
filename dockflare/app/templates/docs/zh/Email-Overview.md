@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # 邮件套件概述
 
 DockFlare Email 是一套完全自托管的主权电子邮件系统，构建于现有的 DockFlare 基础设施之上。它旨在将云端邮件服务的便利性与自托管的隐私性和掌控力完美结合。

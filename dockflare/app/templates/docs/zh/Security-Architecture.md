@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # DockFlare 安全架构与加固
 
 本文说明 DockFlare 3.0+ 如何保护主控端和已注册的代理端，并补充内建防护机制与推荐运维实践。

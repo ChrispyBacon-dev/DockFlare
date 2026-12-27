@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Identitätsanbieter
 
 > **📌 Wichtig:** Dieser Leitfaden beschreibt die Konfiguration von **Identitätsanbietern für Cloudflare Access Policies**, um Ihre Dienste und Anwendungen zu schützen. Wenn Sie OAuth/OIDC für die **Anmeldung an der DockFlare Web-UI** einrichten möchten, lesen Sie stattdessen [Einrichtung von OAuth-Anbietern](OAuth-Provider-Setup.md).

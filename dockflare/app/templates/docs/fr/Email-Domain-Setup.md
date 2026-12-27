@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Configuration du domaine
 
 Une fois vos conteneurs Docker démarrés avec le profil `email`, vous pouvez commencer le processus de configuration automatisé dans l'interface web DockFlare.

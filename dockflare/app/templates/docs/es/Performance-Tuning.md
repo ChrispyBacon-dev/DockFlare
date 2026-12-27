@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Ajuste de rendimiento
 
 Para la gran mayoría de usuarios, la configuración predeterminada de DockFlare proporciona un buen equilibrio entre rendimiento y utilización de recursos. Sin embargo, en entornos muy grandes o altamente dinámicos, puede resultar beneficioso ajustar algunos de los parámetros avanzados relacionados con el rendimiento.

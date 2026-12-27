@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Zarządzanie strefami DNS
 
 DockFlare może zarządzać rekordami DNS w wielu domenach (strefach Cloudflare) w ramach tego samego konta Cloudflare. Umożliwia to uruchamianie usług na `service-a.domain-one.com` i `service-b.another-domain.org` z tej samej instancji DockFlare.

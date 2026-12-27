@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Graceful Deletion verstah
 
 Wänn du e vo DockFlare verwaltete Container stoppisch, merkisch vilicht, dass dr öffentlechi Hostname nid grad sofort verschwinde tuet. Das chunnt vom Feature **Graceful Deletion**.

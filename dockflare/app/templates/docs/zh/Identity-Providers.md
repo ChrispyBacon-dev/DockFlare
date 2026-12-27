@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 身份提供商
 
 > **📌 重要提示：** 本指南用于配置 **Cloudflare 访问策略中的身份提供商**，以保护您的服务和应用程序。如果您想为 **DockFlare 网页管理界面登录** 配置 OAuth/OIDC，请参阅 [OAuth 提供程序设置](OAuth-Provider-Setup.md)。

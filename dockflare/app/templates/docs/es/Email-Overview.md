@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Descripción general de la Suite de correo electrónico
 
 DockFlare Email es un sistema de correo electrónico soberano y completamente auto-alojado, construido sobre su infraestructura DockFlare existente. Está diseñado para ofrecer la comodidad del correo electrónico basado en la nube con la privacidad y el control del auto-alojamiento.

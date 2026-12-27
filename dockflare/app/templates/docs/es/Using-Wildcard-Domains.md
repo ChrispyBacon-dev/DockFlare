@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Uso de dominios comodín
 
 DockFlare admite el uso de dominios comodín (por ejemplo, `*.example.com`) para enrutar el tráfico de múltiples subdominios a un solo servicio. Esto es particularmente útil para aplicaciones que manejan subdominios dinámicos, como servicios multiinquilino o paneles personales como Heimdall.

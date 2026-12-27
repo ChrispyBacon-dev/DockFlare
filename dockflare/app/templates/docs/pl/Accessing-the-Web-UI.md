@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Dostęp do panelu administracyjnego
 
 Po pomyślnym uruchomieniu kontenera DockFlare możesz otworzyć panel administracyjny, aby zarządzać ustawieniami, sprawdzać stan tuneli i ręcznie konfigurować reguły ingress.

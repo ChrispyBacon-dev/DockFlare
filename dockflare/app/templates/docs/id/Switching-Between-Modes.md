@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Berpindah Antar Mode
 
 Anda dapat memindahkan DockFlare antara mode **Internal** dan **External** `cloudflared` kapan saja. Panduan ini menjelaskan proses transisinya agar berjalan mulus.

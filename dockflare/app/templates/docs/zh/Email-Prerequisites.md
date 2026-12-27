@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # 邮件套件前提条件与配置
 
 在启用邮件套件之前，请确保您的环境和 Cloudflare 账户已正确配置。

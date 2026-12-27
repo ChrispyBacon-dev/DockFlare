@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Wewnętrzny a zewnętrzny `cloudflared`
 
 DockFlare może działać w dwóch trybach zarządzania agentem `cloudflared`, czyli oprogramowaniem, które faktycznie tworzy trwałe połączenie pomiędzy Twoim serwerem a siecią Cloudflare. Zrozumienie tych dwóch trybów jest kluczem do wyboru właściwej konfiguracji dla Twojego środowiska.

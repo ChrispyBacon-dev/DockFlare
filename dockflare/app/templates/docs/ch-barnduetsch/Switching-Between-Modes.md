@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Zwüsche Modis wächsle
 
 Du chasch DockFlare jederzeit zwüsche em **Interne** u em **Externe** `cloudflared`-Modus wächsle. Da findsch dr Ablauf, ohni dass du der unnötig Problem iifangsch.

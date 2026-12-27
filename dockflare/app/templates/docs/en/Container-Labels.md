@@ -30,7 +30,7 @@ These labels control the fundamental routing and service definition for a contai
 
 These labels allow you to dynamically create and manage Cloudflare Access applications to secure your services.
 
-**Note:** It is highly recommended to use **Access Groups** (`dockflare.access.group`) for managing policies. DockFlare 3.0.3 synchronises every Access Group to a named reusable Cloudflare Access Policy, giving you one-to-many reuse and bi-directional edits. Using individual labels is best for one-off, unique configurations. If `dockflare.access.group` or `dockflare.access.groups` is used, all other `dockflare.access.*` labels are ignored.
+**Note:** It is highly recommended to use **Access Groups** (`dockflare.access.group`) for managing policies. DockFlare synchronises each DockFlare-managed Access Group to a named reusable Cloudflare Access Policy, giving you one-to-many reuse. The local DockFlare definition is the source of truth for those managed groups; Cloudflare-side edits are not imported back, and Cloudflare-owned (external) policies are read-only in DockFlare. Using individual labels is best for one-off, unique configurations. If `dockflare.access.group` or `dockflare.access.groups` is used, all other `dockflare.access.*` labels are ignored.
 
 ### Important Changes in v3.0.3
 
@@ -49,6 +49,12 @@ DockFlare automatically migrates legacy bypass labels to use the centralized sys
 - `dockflare.access.group=bypass` → Uses `public-default-bypass` system policy
 
 The migration happens transparently during container processing and reconciliation. Your containers will continue to work without any changes required.
+
+**Authentication labels:** Migrating `dockflare.access.policy=authenticate` to the `authenticated-default` group requires a configured Cloudflare account email. If that email is unavailable, DockFlare cannot migrate the label and keeps the rule withheld from tunnel ingress until you switch to `dockflare.access.group=authenticated-default` (or another Access Group) and reconciliation succeeds.
+
+#### Fail-Closed Access Protection
+
+A rule that requests an Access application is not published to tunnel ingress until the application exists. A missing or unusable Access Group, an unverified external policy, or an Access API failure leaves the existing Access application untouched and keeps the rule out of ingress; fix the group or credentials and reconcile again. Manual rules created or edited in the UI or API are rejected or rolled back if their Access application cannot be created. See [Access Policy Best Practices](Access-Policy-Best-Practices.md#fail-closed-access-protection) for details.
 
 #### Simplified Access Configuration
 
@@ -69,7 +75,7 @@ The `dockflare.access.policy=default_tld` label still works and will inherit pro
 | :--- | :--- | :--- |
 | `dockflare.access.group` | The ID of a single, pre-configured Access Group to apply to this service. The ID can be found on the "Access Policies" page in the DockFlare UI. | `dockflare.access.group=internal-tools-policy` |
 | `dockflare.access.groups` | A comma-separated list of Access Group IDs to apply. This allows you to layer multiple policies onto a single service. | `dockflare.access.groups=allow-team-a,allow-admins` |
-| `dockflare.access.policy` | The primary policy type. Can be `bypass` (public), `authenticate` (requires login), or `default_tld` (inherits from a `*.domain.com` policy). If unset, the service will be public. Prefer Access Groups for reusable policies; these labels are for specialised overrides. | `dockflare.access.policy=authenticate` |
+| `dockflare.access.policy` | The primary policy type. Can be `bypass` (public), `authenticate` (requires login), or `default_tld` (inherits from a `*.domain.com` policy). If unset, the service will be public. Prefer Access Groups for reusable policies; these labels are for specialised overrides. Legacy `authenticate` migration requires a configured Cloudflare account email; if it cannot be migrated, use an Access Group instead so the rule can be published. | `dockflare.access.policy=authenticate` |
 | `dockflare.access.name` | A custom name for the Cloudflare Access Application. Defaults to `DockFlare-{hostname}`. | `dockflare.access.name=My Web App Access` |
 | `dockflare.access.session_duration` | The session duration for authenticated users (e.g., `24h`, `30m`). Defaults to `24h`. | `dockflare.access.session_duration=1h` |
 | `dockflare.access.app_launcher_visible` | If `true`, makes the application visible in the Cloudflare Access App Launcher. | `dockflare.access.app_launcher_visible=true` |

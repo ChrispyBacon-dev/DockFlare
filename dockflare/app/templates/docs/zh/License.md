@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # 许可证
 
 DockFlare 是根据 **GNU 通用公共许可证 v3.0** 许可的开源软件。

@@ -68,6 +68,7 @@ from app.core.cloudflare_api import (
 )
 from app.core.zone_resolver import ZoneResolutionError
 from app.core.access_manager import (
+    AccessPolicyResolutionError,
     check_for_tld_access_policy,
     get_cloudflare_account_email,
     delete_cloudflare_access_application,
@@ -1497,10 +1498,14 @@ def ui_add_manual_rule_route():
                     logging.warning(f"Access group '{group_id}' selected but not found in state")
 
             desired_allowed_idps = get_access_group_allowed_idps(manual_access_group_ids)
-            cf_access_policies_or_ids, use_reusable = resolve_access_group_policies(
-                manual_access_group_ids,
-                config.USE_REUSABLE_POLICIES
-            )
+            try:
+                cf_access_policies_or_ids, use_reusable = resolve_access_group_policies(
+                    manual_access_group_ids,
+                    config.USE_REUSABLE_POLICIES
+                )
+            except AccessPolicyResolutionError as exc:
+                cloudflared_agent_state["last_action_status"] = f"Error: {exc}"
+                return redirect(url_for('web.status_page'))
 
             if cf_access_policies_or_ids:
                 access_group_id = manual_access_group_ids
@@ -1612,6 +1617,11 @@ def ui_add_manual_rule_route():
                     cloudflared_agent_state["last_action_status"] = "Error: Default bypass policy not found."
                     return redirect(url_for('web.status_page'))
 
+    access_policy_required = bool(manual_access_group_ids or manual_access_policy_type not in ('none', 'default_tld'))
+    if access_policy_required and not access_app_id:
+        cloudflared_agent_state["last_action_status"] = "Error: Access application could not be created; rule was not published."
+        return redirect(url_for('web.status_page'))
+
     with state_lock:
         existing_rule = managed_rules.get(key_for_managed_rules)
         previous_rule_snapshot = copy.deepcopy(existing_rule) if existing_rule else None
@@ -1637,6 +1647,7 @@ def ui_add_manual_rule_route():
             "match_sni_to_host": match_sni_to_host,
             "source": "manual",
             "access_app_id": access_app_id,
+            "access_policy_required": access_policy_required,
             "access_policy_type": access_policy_type,
             "access_app_config_hash": access_app_config_hash,
             "access_group_id": access_group_id,
@@ -1940,16 +1951,30 @@ def ui_edit_manual_rule_route():
             access_policy_type = None
             access_app_config_hash = None
             access_group_id = None
+    except AccessPolicyResolutionError as e:
+        cloudflared_agent_state["last_action_status"] = f"Error: {e}"
+        return redirect(url_for('web.status_page'))
     except Exception as e:
         logging.error(f"Error updating access app during manual edit: {e}", exc_info=True)
         cloudflared_agent_state["last_action_status"] = "Error: Failed to update access app."
 
+    access_policy_required = bool(manual_access_group_ids or manual_access_policy_type not in ('none', 'default_tld'))
+    if access_policy_required and not access_app_id:
+        cloudflared_agent_state["last_action_status"] = "Error: Access application could not be created; rule was not updated."
+        return redirect(url_for('web.status_page'))
+
     new_key = get_rule_key(full_hostname, processed_path)
     old_hostname = existing.get("hostname")
     old_zone_id = existing.get("zone_id")
-    old_tunnel_id = existing.get("tunnel_id") or (tunnel_state.get("id") if not config.USE_EXTERNAL_CLOUDFLARED else config.EXTERNAL_TUNNEL_ID)
+    default_tunnel_id = tunnel_state.get("id") if not config.USE_EXTERNAL_CLOUDFLARED else config.EXTERNAL_TUNNEL_ID
+    old_tunnel_id = existing.get("tunnel_id") or default_tunnel_id
     target_tunnel_id = existing.get("tunnel_id") or old_tunnel_id
     target_tunnel_name = existing.get("tunnel_name")
+    if not target_tunnel_name and target_tunnel_id:
+        if target_tunnel_id == default_tunnel_id:
+            target_tunnel_name = tunnel_state.get("name")
+        if not target_tunnel_name:
+            target_tunnel_name = get_tunnel_name_by_id(target_tunnel_id)
     rule_entry = copy.deepcopy(existing)
     rule_entry.update({
             "hostname": full_hostname,
@@ -1968,6 +1993,7 @@ def ui_edit_manual_rule_route():
             "disable_chunked_encoding": disable_chunked_encoding,
             "match_sni_to_host": match_sni_to_host,
             "access_app_id": access_app_id,
+            "access_policy_required": access_policy_required,
             "access_policy_type": access_policy_type,
             "access_app_config_hash": access_app_config_hash,
             "access_group_id": access_group_id,
@@ -2193,6 +2219,9 @@ def edit_access_group(group_id):
                 "error"
             )
             return redirect(url_for('web.access_policies_page'))
+        if access_groups[group_id].get('external_policy'):
+            flash(_t('flash.access_group.update_external', displayName=access_groups[group_id].get('display_name', group_id)), "error")
+            return redirect(url_for('web.access_policies_page'))
     
     form = request.form
     display_name = form.get('display_name', '').strip()
@@ -2201,6 +2230,9 @@ def edit_access_group(group_id):
         return redirect(url_for('web.access_policies_page'))
     
     with state_lock:
+        if group_id not in access_groups or access_groups[group_id].get('external_policy') or is_system_access_group(group_id, access_groups[group_id]):
+            flash(_t('flash.access_group.update_external', displayName=group_id), "error")
+            return redirect(url_for('web.access_policies_page'))
         public_mode = form.get('public_mode', 'false').lower() == 'true'
 
         try:
@@ -2281,6 +2313,9 @@ def delete_access_group(group_id):
 
         if is_system_access_group(group_id, access_groups[group_id]) or not access_groups[group_id].get('deletable', True):
             flash(_t('flash.access_group.delete_system', displayName=access_groups[group_id]['display_name']), "error")
+            return redirect(url_for('web.access_policies_page'))
+        if access_groups[group_id].get('external_policy'):
+            flash(_t('flash.access_group.delete_external', displayName=access_groups[group_id]['display_name']), "error")
             return redirect(url_for('web.access_policies_page'))
 
         is_in_use = any(

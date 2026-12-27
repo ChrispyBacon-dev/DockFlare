@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # メンテナンスとトラブルシューティング
 
 DockFlare Email は低メンテナンスで運用できるように設計されていますが、バックアップの処理方法や一般的な問題への対処を理解することは、長期的な信頼性のために重要です。

@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Przełączanie pomiędzy trybami
 
 W dowolnym momencie możesz przełączać DockFlare pomiędzy trybem **Wewnętrznym** (domyślnym) i **Zewnętrznym** `cloudflared`. W tym przewodniku opisano proces płynnego przejścia.

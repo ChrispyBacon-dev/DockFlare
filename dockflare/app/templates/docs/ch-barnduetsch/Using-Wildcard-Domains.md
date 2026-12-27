@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Wildcard-Domains bruuche
 
 Mit DockFlare chasch o Wildcard-Domains wie `*.example.com` bruuche, zum mehri Subdomains a dä glychi Dienst wyterzleite. Das isch bsunders nützlich für Apps mit dynamische Subdomains.

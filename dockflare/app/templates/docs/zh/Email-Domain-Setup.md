@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 域名设置与配置
 
 Docker 容器以 `email` 配置文件运行后，您可以在 DockFlare Web 界面中开始自动化设置流程。

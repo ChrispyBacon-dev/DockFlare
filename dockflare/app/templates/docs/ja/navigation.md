@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # DockFlare ドキュメントへようこそ!
 
 DockFlare は、Cloudflare Tunnel と Zero Trust の管理を簡素化する自己ホスト型の入口コントローラーです。Docker ラベルによる自動構成に加え、手動のサービス定義やポリシー上書きのための堅牢な管理画面も提供します。

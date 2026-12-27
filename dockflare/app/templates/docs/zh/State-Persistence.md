@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 状态持久化
 
 DockFlare 是一个有状态的应用。它需要跟踪自己管理的服务、界面覆盖以及其他配置细节。为了避免在重启或重建 DockFlare 容器时丢失配置，这些状态会持久写入磁盘。

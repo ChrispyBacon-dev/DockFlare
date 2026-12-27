@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 ## Setup OAuth Provider
 
 > **📌 Penting:** Panduan ini untuk mengonfigurasi **autentikasi DockFlare Web UI** atau login ke DockFlare itu sendiri. Jika Anda ingin mengonfigurasi OAuth/OIDC untuk **Cloudflare Access Policies** agar melindungi layanan, lihat [Identity Providers](Identity-Providers.md).

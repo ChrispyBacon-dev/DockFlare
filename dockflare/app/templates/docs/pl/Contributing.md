@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Wkład w DockFlare
 
 Po pierwsze, dziękuję za rozważenie wniesienia wkładu w DockFlare! Wkład społeczności jest niezwykle cenny. Ten dokument zawiera pewne wytyczne dotyczące wnoszenia wkładu.

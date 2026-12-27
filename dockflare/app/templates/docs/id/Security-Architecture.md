@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Arsitektur Keamanan & Hardening DockFlare
 
 Dokumen ini menjelaskan bagaimana DockFlare mengamankan node Master maupun Agent yang telah di-enrol pada DockFlare 3.0+. Dokumen ini melengkapi security audit dengan mencatat safeguard yang sudah dibangun ke dalam DockFlare dan praktik operasional yang direkomendasikan.

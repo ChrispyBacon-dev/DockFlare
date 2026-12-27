@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Interný vs. externý `cloudflared`
 
 DockFlare dokáže spravovať agenta `cloudflared` v dvoch režimoch — je to softvér, ktorý reálne vytvára trvalé spojenie medzi tvojím serverom a sieťou Cloudflare. Pochopenie týchto dvoch režimov je kľúčom k výberu správneho nastavenia pre tvoje prostredie.

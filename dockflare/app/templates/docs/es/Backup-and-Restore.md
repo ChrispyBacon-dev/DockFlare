@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Copia de seguridad y restauración
 
 DockFlare 3.0 incorpora un archivo de copia de seguridad completo para que pueda mover un Master a hardware nuevo, recuperarse de una falla o preparar actualizaciones sin tener que tocar directamente el directorio de datos sin procesar.

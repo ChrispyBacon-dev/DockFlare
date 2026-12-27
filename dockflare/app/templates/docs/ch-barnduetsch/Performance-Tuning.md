@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Performance-Tuning
 
 Für d meischte Lüt sy d Standard-Iistellige vo DockFlare e guete Mix us Performance u Ressourceverbruch. I sehr grosse oder sehr dynamische Umgebige chasch aber profitiere, wänn du es paar erwytereti Parameter fein abstimmsch.

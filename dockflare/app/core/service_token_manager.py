@@ -223,7 +223,7 @@ def generate_compose_content(key_id, public_url, cloudflared_image="cloudflare/c
 
     return f"""services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: dockflare-socket-proxy
     restart: unless-stopped
     environment:
@@ -243,7 +243,7 @@ def generate_compose_content(key_id, public_url, cloudflared_image="cloudflare/c
       - dockflare-internal
 
   dockflare-init:
-    image: alpine:3.20
+    image: alpine:3.24
     command: ["sh", "-c", "chown -R 65532:65532 /app/data"]
     volumes:
       - dockflare_agent_data:/app/data

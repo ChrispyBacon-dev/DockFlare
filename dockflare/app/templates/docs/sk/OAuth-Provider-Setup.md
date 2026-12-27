@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 ## Nastavenie poskytovateľa OAuth
 
 > **📌 Dôležité:** Táto príručka je o konfigurácii **overovania webového rozhrania DockFlare** (prihlásenie do samotného DockFlare). Ak chceš nastaviť OAuth/OIDC pre **Cloudflare Access politiky** na ochranu svojich služieb, pozri radšej [Poskytovatelia identity](help/Identity-Providers.md).

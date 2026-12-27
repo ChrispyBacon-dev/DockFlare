@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Tuning Performa
 
 Untuk sebagian besar pengguna, pengaturan default DockFlare sudah memberikan keseimbangan yang baik antara performa dan penggunaan resource. Namun, pada environment yang sangat besar atau sangat dinamis, Anda mungkin mendapat manfaat dari penyesuaian beberapa parameter performa lanjutan.

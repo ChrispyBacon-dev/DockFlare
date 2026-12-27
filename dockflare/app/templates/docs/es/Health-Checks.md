@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Controles de salud
 
 DockFlare incluye un punto final de verificación de estado dedicado que se puede usar con el mecanismo de verificación de estado integrado de Docker. Esto permite a Docker monitorear el estado de la aplicación DockFlare y reiniciarla automáticamente si deja de responder.

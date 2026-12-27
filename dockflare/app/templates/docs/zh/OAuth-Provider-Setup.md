@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 ## OAuth 提供程序设置
 
 > **📌 重要提示：** 本指南用于配置 **DockFlare 网页管理界面的身份验证**（即登录 DockFlare 本身）。如果您想为 **Cloudflare 访问策略** 配置 OAuth/OIDC 以保护您的服务，请参阅 [身份提供商](Identity-Providers.md)。

@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Memahami Graceful Deletion
 
 Saat Anda menghentikan container yang dikelola DockFlare, Anda mungkin melihat hostname publiknya tidak langsung offline. Itu terjadi karena fitur **Graceful Deletion**.

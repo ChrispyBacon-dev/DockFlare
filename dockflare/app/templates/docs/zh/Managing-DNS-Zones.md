@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 管理 DNS 区域
 
 DockFlare 能够管理同一 Cloudflare 帐户内多个域（Cloudflare 区域）的 DNS 记录。这允许您从同一 DockFlare 实例在 `service-a.domain-one.com` 和 `service-b.another-domain.org` 上运行服务。

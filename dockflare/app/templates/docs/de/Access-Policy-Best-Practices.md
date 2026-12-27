@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Best Practices & Beispiele für Zugriffsrichtlinien
 
 Das stärkste Sicherheitsfeature von DockFlare sind die **Access Groups** (Zugriffsgruppen). Sie bieten eine zentralisierte, wiederverwendbare und wartbare Möglichkeit, Ihre Dienste mit Cloudflare Zero Trust abzusichern.

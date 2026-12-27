@@ -35,7 +35,7 @@ def _get_int_env(name, default, minimum=None):
         return default
 
 # --- DockFlare Version ---
-APP_VERSION = "v3.1.6"
+APP_VERSION = "v3.1.7"
 # --- web: https://dockflare.app ---
 # --- github: https://github.com/ChrispyBacon-dev/DockFlare ---
 
@@ -110,6 +110,9 @@ WAITRESS_THREADS = _get_int_env('WAITRESS_THREADS', 128, minimum=1)
 WAITRESS_CONNECTION_LIMIT = _get_int_env('WAITRESS_CONNECTION_LIMIT', 256, minimum=1)
 WAITRESS_BACKLOG = _get_int_env('WAITRESS_BACKLOG', 2048, minimum=1)
 WAITRESS_CHANNEL_TIMEOUT = _get_int_env('WAITRESS_CHANNEL_TIMEOUT', 360, minimum=1)
+
+# Leave cloudflared's edge IP selection at its default unless explicitly set.
+CLOUDFLARED_EDGE_IP_VERSION = os.getenv("CLOUDFLARED_EDGE_IP_VERSION")
 
 # If set, enables the Prometheus metrics endpoint on the specified port.
 # The IP is hardcoded to 0.0.0.0 to be accessible within Docker networks.

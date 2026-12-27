@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 模式切换
 
 您可以随时在 **Internal**（默认）和 **External** `cloudflared` 模式之间切换 DockFlare。本指南解释了平稳过渡的过程。

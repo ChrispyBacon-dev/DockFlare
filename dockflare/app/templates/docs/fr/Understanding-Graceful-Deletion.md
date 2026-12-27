@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Comprendre la suppression progressive
 
 Lorsque vous arrêtez un conteneur géré par DockFlare, vous remarquerez peut-être que son nom d'hôte public correspondant ne se déconnecte pas immédiatement. Cela est dû à une fonctionnalité appelée **Suppression gracieuse**.

@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Menggunakan Banyak Domain (Indexed Labels)
 
 DockFlare menyediakan fitur **indexed labels** yang memungkinkan Anda mendefinisikan banyak ingress rule yang independen untuk satu container. Ini sangat berguna saat Anda ingin mengekspos port atau path yang berbeda dari layanan yang sama ke hostname publik yang berbeda.

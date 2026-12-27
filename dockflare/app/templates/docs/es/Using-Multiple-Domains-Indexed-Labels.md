@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Uso de múltiples dominios (etiquetas indexadas)
 
 DockFlare proporciona una poderosa característica llamada **etiquetas indexadas** que le permite definir múltiples reglas ingress independientes para un solo contenedor. Esto es particularmente útil cuando desea exponer diferentes puertos o rutas del mismo servicio en diferentes nombres de host públicos.

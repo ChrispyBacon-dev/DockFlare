@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # DockFlare-Agent und Multi-Server-Architektur
 
 DockFlare 3.0 führt ein verteiltes Ausführungsmodell ein, mit dem Sie Cloudflare-Tunnel über mehrere Docker-Hosts hinweg verwalten können. Der DockFlare **Master** koordiniert die Konfiguration, während leichtgewichtige **Agenten** neben Ihren Workloads laufen und ihre lokale `cloudflared`-Instanz mit dem Master synchron halten.
@@ -91,7 +93,7 @@ Minimale `docker-compose.yml` auf dem Agenten-Host:
 ```yaml
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     environment:

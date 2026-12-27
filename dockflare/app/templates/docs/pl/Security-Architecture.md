@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Architektura bezpieczeństwa i utwardzanie DockFlare
 
 Ten dokument wyjaśnia, w jaki sposób DockFlare chroni zarówno węzeł Master, jak i zarejestrowanych agentów w DockFlare 3.0+. Uzupełnia audyt bezpieczeństwa, podsumowując zabezpieczenia wbudowane w DockFlare oraz zalecane praktyki operacyjne.

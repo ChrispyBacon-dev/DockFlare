@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Menggunakan Web UI
 
 DockFlare Web UI adalah alat yang kuat untuk mengelola, memantau, dan mengonfigurasi layanan Anda. Antarmuka ini menyediakan cara yang nyaman untuk pekerjaan yang melampaui konfigurasi label Docker sederhana.

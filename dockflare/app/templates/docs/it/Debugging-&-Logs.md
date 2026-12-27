@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Debug e registri
 
 Quando risolvi i problemi con DockFlare, i tuoi strumenti principali sono i log generati dal contenitore DockFlare e dal suo agente `cloudflared` gestito.

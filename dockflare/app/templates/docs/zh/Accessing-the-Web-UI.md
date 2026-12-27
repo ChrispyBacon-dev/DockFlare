@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 访问网页管理界面
 
 成功启动 DockFlare 容器后，您就可以访问网页管理界面，管理设置、查看隧道状态，并手动配置入口规则。

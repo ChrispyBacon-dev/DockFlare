@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # DockFlare Sicherheitsarchitektur u Härtung
 
 Das Dok git dir e Überblick, wie DockFlare ab Version 3.0+ Master u Agent absichert u was im Betrieb wichtig isch.

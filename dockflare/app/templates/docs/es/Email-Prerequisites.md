@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Requisitos previos y configuración de la Suite de correo
 
 Antes de activar la Suite de correo electrónico, asegúrese de que su entorno y su cuenta de Cloudflare estén correctamente configurados.

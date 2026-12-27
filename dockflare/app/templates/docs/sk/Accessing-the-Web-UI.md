@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Prístup k webovému rozhraniu
 
 Keď úspešne spustíš DockFlare kontajner, môžeš pristúpiť k webovému rozhraniu, kde spravuješ nastavenia, sleduješ stav svojich tunelov a ručne konfiguruješ ingress pravidlá.

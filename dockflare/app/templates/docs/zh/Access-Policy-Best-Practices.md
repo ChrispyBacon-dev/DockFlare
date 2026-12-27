@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # 访问策略最佳实践
 
 DockFlare 最重要的安全能力之一是**访问组**。它可以帮助您以集中、可复用、易维护的方式，通过 Cloudflare Zero Trust 保护服务。

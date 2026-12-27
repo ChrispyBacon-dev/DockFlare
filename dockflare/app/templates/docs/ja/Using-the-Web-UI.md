@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # 管理画面の使い方
 
 DockFlare の管理画面は、サービスの管理、監視、設定を行うための中核ツールです。単純な Docker ラベル設定だけでは扱いにくい作業も、わかりやすいインターフェースで操作できます。

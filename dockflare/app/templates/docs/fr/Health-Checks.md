@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Bilans de santé
 
 DockFlare comprend un point de terminaison de vérification de l'état dédié qui peut être utilisé avec le mécanisme de vérification de l'état intégré de Docker. Cela permet à Docker de surveiller la santé de l'application DockFlare et de la redémarrer automatiquement si elle ne répond plus.

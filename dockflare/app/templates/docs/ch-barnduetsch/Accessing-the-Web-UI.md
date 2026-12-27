@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Zuegriff uf d Web UI
 
 Sobald dr DockFlare-Container louft, chasch über d Web UI dini Iistellige verwalte, Tunnel überwache u Regle manuell aapasse.

@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Ako DockFlare funguje
 
 DockFlare pôsobí ako most medzi tvojím Docker prostredím a sieťou Cloudflare a automatizuje proces bezpečného vystavovania služieb do internetu. Nepretržite sleduje tvojho Docker hostiteľa a pomocou Cloudflare API za teba spravuje tunely, DNS záznamy a prístupové politiky.

@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Nasadenie cez Docker (e-mailový profil)
 
 E-mailová sada DockFlare pozostáva z dvoch ďalších mikroslužieb: **Mail Manager** a **Webmail PWA**. Tieto služby sú voliteľné a spravujú sa pomocou Docker Compose **profilov**.

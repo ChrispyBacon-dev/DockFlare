@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Korzystanie z wielu domen (indeksowane etykiety)
 
 DockFlare udostępnia funkcję **indeksowanych etykiet**, która umożliwia zdefiniowanie wielu niezależnych reguł ingress dla pojedynczego kontenera. Jest to szczególnie przydatne, gdy chcesz udostępnić różne porty lub ścieżki tej samej usługi pod różnymi publicznymi nazwami hostów.

@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Mengelola DNS Zone
 
 DockFlare mampu mengelola DNS record di banyak domain atau Cloudflare Zone dalam akun Cloudflare yang sama. Dengan begitu, Anda bisa menjalankan layanan di `service-a.domain-one.com` dan `service-b.another-domain.org` dari satu instance DockFlare yang sama.

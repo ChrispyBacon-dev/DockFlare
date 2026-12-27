@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Arquitectura y refuerzo de seguridad de DockFlare
 
 Este documento explica cómo DockFlare protege tanto el nodo Master como los agentes inscritos en DockFlare 3.0+. Complementa la auditoría de seguridad resumiendo las protecciones integradas en DockFlare y las prácticas operativas recomendadas.
