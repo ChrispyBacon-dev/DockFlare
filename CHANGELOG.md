@@ -17,6 +17,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - **Reconciliation fault isolation:** Unexpected errors in the reconciliation thread now clear the `in_progress` flag and report a failed status instead of leaving reconciliation stuck. Per-rule Access policy failures are logged and emit a failure notification without aborting the rest of the batch.
 - **Broken v2 API responses:** Removed trailing commas from several `return jsonify(...)` statements that made endpoints return a single-element tuple and respond with HTTP 500, including agent start/stop, manual-rule deletion, force deletion, and Access policy updates.
+- **Login page freeze on mobile:** Fixed the infinite loop in the decorative portal canvas's `safePt()` when the panel is hidden below the `md` breakpoint, which hung the main thread and left the login page blank. The animation now waits until the canvas has a usable size, bounds point sampling, and resumes after resize or orientation changes ([#405](https://github.com/ChrispyBacon-dev/DockFlare/issues/405)).
 
 ### Changed
 - **Security dependency refresh (DockFlare):** Authlib 1.10.0, PyJWT 2.15.1, cryptography 51.0.1, urllib3 2.8.1, Werkzeug 3.1.9, pymdown-extensions 11.0.1, plus pinned transitive certifi 2026.11.20, idna 3.22, and oauthlib 4.0.1. `dockflare/requirements.txt` was regenerated with pip-compile; `pip-audit` reports no known vulnerabilities.
