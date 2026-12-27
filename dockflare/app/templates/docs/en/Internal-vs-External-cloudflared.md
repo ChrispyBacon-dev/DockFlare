@@ -15,6 +15,27 @@ When DockFlare starts, it will automatically:
 
 This is the **default and recommended** mode for most users.
 
+### Edge IP version
+
+In Internal Mode, set `CLOUDFLARED_EDGE_IP_VERSION` on the **DockFlare service** to choose how the managed connector reaches Cloudflare. Public clients can still connect over IPv4 even if the connector uses IPv6.
+
+```yaml
+services:
+  dockflare:
+    environment:
+      CLOUDFLARED_EDGE_IP_VERSION: "6"
+```
+
+DockFlare passes the value to [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/run-parameters/#edge-ip-version) as `TUNNEL_EDGE_IP_VERSION`.
+
+* `"4"` or `"6"` forces a single IP family without fallback to the other. Before forcing IPv6, verify that the connector's Docker network provides an IPv6 address and a working outbound IPv6 route to Cloudflare. Host IPv6 alone is insufficient.
+* `"auto"` lets cloudflared use DNS address ordering and fall back between families on dual-stack networks.
+* Omit the variable to use the installed cloudflared image's default. An empty or unsupported value causes DockFlare to log an error and leave the existing connector alone.
+
+After adding, changing or removing the variable, recreate the DockFlare service with `docker compose up -d dockflare`. DockFlare replaces the managed container if the setting differs, which can briefly interrupt traffic. Restarting with unchanged settings reuses the container. External Mode ignores this variable.
+
+DockFlare identifies its managed connector by its container name and the `managed-by=dockflare` label. If another container uses that name without the expected label, DockFlare leaves it untouched. Check which service owns the container and resolve the name conflict before retrying.
+
 ### Pros
 *   **Simplicity:** It's a "zero-configuration" setup. DockFlare handles everything for you.
 *   **Guaranteed Compatibility:** DockFlare ensures that the agent is configured in a way it can work with.
