@@ -6,7 +6,7 @@
 #
 apprise==1.13.1
     # via -r dockflare/requirements.in
-authlib==1.6.11
+authlib==1.10.0
     # via -r dockflare/requirements.in
 blinker==1.9.0
     # via flask
@@ -18,8 +18,9 @@ botocore==1.42.88
     #   s3transfer
 cachelib==0.9.0
     # via flask-caching
-certifi==2025.8.3
+certifi==2026.11.20
     # via
+    #   -r dockflare/requirements.in
     #   apprise
     #   requests
 cffi==2.0.0
@@ -30,10 +31,11 @@ click==8.2.1
     # via
     #   apprise
     #   flask
-cryptography==46.0.7
+cryptography==51.0.1
     # via
     #   -r dockflare/requirements.in
     #   authlib
+    #   joserfc
     #   pyjwt
 deprecated==1.3.1
     # via limits
@@ -54,8 +56,10 @@ flask-login==0.6.3
     # via -r dockflare/requirements.in
 flask-wtf==1.2.2
     # via -r dockflare/requirements.in
-idna==3.10
-    # via requests
+idna==3.22
+    # via
+    #   -r dockflare/requirements.in
+    #   requests
 itsdangerous==2.2.0
     # via
     #   flask
@@ -66,6 +70,8 @@ jmespath==1.1.0
     # via
     #   boto3
     #   botocore
+joserfc==1.8.0
+    # via authlib
 limits==5.8.0
     # via flask-limiter
 markdown==3.8.1
@@ -83,8 +89,10 @@ markupsafe==3.0.2
     #   wtforms
 mdurl==0.1.2
     # via markdown-it-py
-oauthlib==3.3.1
-    # via requests-oauthlib
+oauthlib==4.0.1
+    # via
+    #   -r dockflare/requirements.in
+    #   requests-oauthlib
 ordered-set==4.1.0
     # via flask-limiter
 packaging==26.0
@@ -95,11 +103,11 @@ pygments==2.20.0
     # via
     #   -r dockflare/requirements.in
     #   rich
-pyjwt[crypto]==2.12.1
+pyjwt[crypto]==2.15.1
     # via
     #   -r dockflare/requirements.in
     #   pyjwt
-pymdown-extensions==10.21.2
+pymdown-extensions==11.0.1
     # via -r dockflare/requirements.in
 python-dateutil==2.9.0.post0
     # via botocore
@@ -129,7 +137,7 @@ typing-extensions==4.15.0
     # via
     #   flask-limiter
     #   limits
-urllib3==2.6.3
+urllib3==2.8.1
     # via
     #   -r dockflare/requirements.in
     #   botocore
@@ -137,7 +145,7 @@ urllib3==2.6.3
     #   requests
 waitress==3.0.2
     # via -r dockflare/requirements.in
-werkzeug==3.1.6
+werkzeug==3.1.9
     # via
     #   -r dockflare/requirements.in
     #   flask

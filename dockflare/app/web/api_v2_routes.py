@@ -56,6 +56,7 @@ from app.core.cloudflare_api import (
 )
 from app.core.zone_resolver import ZoneResolutionError
 from app.core.access_manager import (
+    AccessPolicyResolutionError,
     delete_cloudflare_access_application,
     create_cloudflare_access_application,
     update_cloudflare_access_application,
@@ -67,7 +68,7 @@ from app.core.access_manager import (
 )
 from app.core.reconciler import reconcile_state_threaded
 from app.core.docker_handler import is_valid_hostname, is_valid_service
-from app.core.utils import get_rule_key, get_source_rule_key, get_label, normalize_access_group_value, normalize_path_value
+from app.core.utils import get_rule_key, get_source_rule_key, get_label, normalize_access_group_value, normalize_path_value, requires_access_application
 #----------------------------------------------------------!
 # UI endpoints are protected by session auth   nicht vergessen, immer checken bei änderungen.. don't waste time            !
 #----------------------------------------------------------!
@@ -479,6 +480,13 @@ def create_manual_rule_api():
         access_group_ids_list = [str(item).strip() for item in access_groups_input if str(item).strip()]
     else:
         access_group_ids_list = []
+    if access_group_ids_list:
+        try:
+            cf_access_policies_or_ids, use_reusable = resolve_access_group_policies(
+                access_group_ids_list, config.USE_REUSABLE_POLICIES
+            )
+        except AccessPolicyResolutionError as exc:
+            return jsonify({"error": "access_policy_unavailable", "message": str(exc)}), 409
     state_changed = False
     previous_tunnel_id = None
     previous_rule_snapshot = None
@@ -500,7 +508,8 @@ def create_manual_rule_api():
                 "zone_resolution_source": selected_zone.get("source"),
                 "tunnel_id": tunnel_id,
                 "tunnel_name": tunnel_name,
-                "access_group_id": access_group_ids_list or None
+                "access_group_id": access_group_ids_list or None,
+                "access_policy_required": bool(access_group_ids_list),
             }
             for key, val in new_values.items():
                 if existing.get(key) != val:
@@ -525,6 +534,7 @@ def create_manual_rule_api():
                 "http2_origin": False,
                 "disable_chunked_encoding": False,
                 "access_app_id": None,
+                "access_policy_required": bool(access_group_ids_list),
                 "access_policy_type": None,
                 "access_app_config_hash": None,
                 "access_policy_ui_override": False,
@@ -539,11 +549,8 @@ def create_manual_rule_api():
 
     access_success = True
     if access_group_ids_list:
-        from app import config
         rule = managed_rules.get(rule_key)
         if rule:
-            use_reusable = False
-            cf_access_policies_or_ids = []
             session_duration = "24h"
             app_launcher_visible = False
             auto_redirect_to_identity = False
@@ -559,11 +566,6 @@ def create_manual_rule_api():
                     auto_redirect_to_identity = group.get("auto_redirect_to_identity", False)
                 else:
                     logging.warning(f"API: Access group '{group_id}' selected but not found in state")
-
-            cf_access_policies_or_ids, use_reusable = resolve_access_group_policies(
-                access_group_ids_list,
-                config.USE_REUSABLE_POLICIES
-            )
 
             if cf_access_policies_or_ids:
                 try:
@@ -621,6 +623,13 @@ def create_manual_rule_api():
                 rule_key,
                 {"hostname": hostname, "path": normalized_path, "operation": "apply policy", "source": "manual"},
             )
+            with state_lock:
+                if previous_rule_snapshot is None:
+                    managed_rules.pop(rule_key, None)
+                else:
+                    managed_rules[rule_key] = previous_rule_snapshot
+                save_state()
+            return jsonify({"error": "access_application_failed"}), 502
 
     if state_changed:
         publish_state_event('snapshot_refresh')
@@ -817,7 +826,7 @@ def process_agent_container_start(payload, agent_id, defer_side_effects=False):
                     default_access_policy_type_label = None
                 else:
                     logging.warning(f"AGENT_PROCESS: Cannot migrate 'dockflare.access.policy=authenticate' for {container_name}. Cloudflare account email not available. Skipping access policy creation. Use 'dockflare.access.group=<group>' instead.")
-                    default_access_policy_type_label = None
+                    # Keep the requested policy so ingress stays blocked until it can be applied.
 
             if default_access_groups:
                 default_access_group = [gid.strip() for gid in default_access_groups.split(',')]
@@ -903,7 +912,7 @@ def process_agent_container_start(payload, agent_id, defer_side_effects=False):
                         access_policy_type_indexed = None
                     else:
                         logging.warning(f"AGENT_PROCESS: Cannot migrate 'dockflare.{index}.access.policy=authenticate' for {container_name}. Cloudflare account email not available. Skipping access policy creation. Use 'dockflare.{index}.access.group=<group>' instead.")
-                        access_policy_type_indexed = None
+                        # Keep the requested policy so ingress stays blocked until it can be applied.
                         access_group_indexed = None
                 else:
                     if access_groups_indexed:
@@ -1100,6 +1109,11 @@ def process_agent_container_start(payload, agent_id, defer_side_effects=False):
 
                         existing_rule["source"] = "agent"
                         existing_rule["agent_id"] = agent_id
+                        if not existing_rule.get("access_policy_ui_override", False):
+                            required = requires_access_application(config_item)
+                            if bool(existing_rule.get("access_policy_required")) != required:
+                                existing_rule["access_policy_required"] = required
+                                rule_data_changed = True
 
                         if existing_rule.get("status") == "pending_deletion":
                             existing_rule["status"] = "active"
@@ -1115,7 +1129,7 @@ def process_agent_container_start(payload, agent_id, defer_side_effects=False):
                         tunnel_fields = (
                             "hostname", "path", "service", "zone_id", "no_tls_verify",
                             "origin_server_name", "http_host_header", "http2_origin",
-                            "disable_chunked_encoding", "match_sni_to_host", "tunnel_id",
+                            "disable_chunked_encoding", "match_sni_to_host", "tunnel_id", "access_policy_required",
                         )
                         requires_tunnel_update = (
                             original_existing_rule.get("status") != existing_rule.get("status")
@@ -1146,6 +1160,7 @@ def process_agent_container_start(payload, agent_id, defer_side_effects=False):
                             "disable_chunked_encoding": disable_chunked_encoding_from_item,
                             "match_sni_to_host": match_sni_to_host_from_item,
                             "access_app_id": None,
+                            "access_policy_required": requires_access_application(config_item),
                             "access_policy_type": None,
                             "access_app_config_hash": None,
                             "access_policy_ui_override": False,
@@ -1228,6 +1243,7 @@ def _execute_agent_start_plan(plan):
     if policy_changed:
         save_state()
         publish_state_event('snapshot_refresh')
+        plan["needs_tunnel_config_update"] = True
 
     if not plan.get("needs_tunnel_config_update"):
         return
@@ -2577,9 +2593,9 @@ def rename_agent(agent_id):
 @api_v2_bp.route('/agent/start', methods=['POST'])
 def agent_start():
     if config.USE_EXTERNAL_CLOUDFLARED:
-        return jsonify({"status": "error", "message": "Cannot start agent: configured for external cloudflared."}),
+        return jsonify({"status": "error", "message": "Cannot start agent: configured for external cloudflared."})
     if not docker_client:
-        return jsonify({"status": "error", "message": "Docker client not available."}),
+        return jsonify({"status": "error", "message": "Docker client not available."})
         
     notification_manager.suppress_tunnel_health(tunnel_state.get("id"), 120)
     start_cloudflared_container()
@@ -2593,9 +2609,9 @@ def agent_start():
 @api_v2_bp.route('/agent/stop', methods=['POST'])
 def agent_stop():
     if config.USE_EXTERNAL_CLOUDFLARED:
-        return jsonify({"status": "error", "message": "Cannot stop agent: configured for external cloudflared."}),
+        return jsonify({"status": "error", "message": "Cannot stop agent: configured for external cloudflared."})
     if not docker_client:
-        return jsonify({"status": "error", "message": "Docker client not available."}),
+        return jsonify({"status": "error", "message": "Docker client not available."})
 
     notification_manager.suppress_tunnel_health(tunnel_state.get("id"), 300)
     stop_cloudflared_container()
@@ -2609,7 +2625,7 @@ def agent_stop():
 @api_v2_bp.route('/rules/manual/<path:rule_key>', methods=['DELETE'])
 def delete_manual_rule(rule_key):
     if not docker_client:
-        return jsonify({"status": "error", "message": "System not ready."}),
+        return jsonify({"status": "error", "message": "System not ready."})
 
     zone_id_for_delete = None
     access_app_id_for_delete = None
@@ -2620,7 +2636,7 @@ def delete_manual_rule(rule_key):
     with state_lock:
         rule_details = managed_rules.get(rule_key)
         if not rule_details or rule_details.get("source") != "manual":
-            return jsonify({"status": "error", "message": f"Manual rule '{rule_key}' not found or not a manual rule."}),
+            return jsonify({"status": "error", "message": f"Manual rule '{rule_key}' not found or not a manual rule."})
         
         zone_id_for_delete = rule_details.get("zone_id")
         access_app_id_for_delete = rule_details.get("access_app_id")
@@ -2705,7 +2721,7 @@ def delete_manual_rule(rule_key):
 def force_delete_rule(rule_key):
     effective_tunnel_id = get_effective_tunnel_id()
     if not effective_tunnel_id:
-        return jsonify({"status": "error", "message": "Tunnel not initialized."}),
+        return jsonify({"status": "error", "message": "Tunnel not initialized."})
 
     zone_id_for_delete = None
     access_app_id_for_delete = None
@@ -2715,7 +2731,7 @@ def force_delete_rule(rule_key):
     with state_lock:
         rule_details = managed_rules.get(rule_key)
         if not rule_details:
-            return jsonify({"status": "error", "message": f"Rule '{rule_key}' not found."}),
+            return jsonify({"status": "error", "message": f"Rule '{rule_key}' not found."})
         
         rule_details_copy = rule_details.copy() 
         zone_id_for_delete = rule_details_copy.get("zone_id")
@@ -2791,11 +2807,11 @@ def force_delete_rule(rule_key):
 @api_v2_bp.route('/rules/<path:rule_key>/access-policy', methods=['PUT'])
 def update_rule_access_policy(rule_key):
     if not docker_client:
-        return jsonify({"status": "error", "message": "Docker client unavailable."}),
+        return jsonify({"status": "error", "message": "Docker client unavailable."})
 
     data = request.get_json()
     if not data:
-        return jsonify({"status": "error", "message": "Invalid JSON payload."}),
+        return jsonify({"status": "error", "message": "Invalid JSON payload."})
 
     new_policy_type = data.get('access_policy_type') 
     auth_email = data.get('auth_email', '').strip()
@@ -2808,17 +2824,18 @@ def update_rule_access_policy(rule_key):
     state_changed_locally = False
     operation_successful = False
     final_rule_state = None
+    tunnel_refresh_id = None
 
     with state_lock:
         current_rule = managed_rules.get(rule_key)
         if not current_rule:
-            return jsonify({"status": "error", "message": f"Rule '{rule_key}' not found."}),
+            return jsonify({"status": "error", "message": f"Rule '{rule_key}' not found."})
         
         hostname_for_access_app = current_rule.get("hostname")
         if not hostname_for_access_app:
             hostname_for_access_app = rule_key.split('|')[0]
             if not hostname_for_access_app:
-                return jsonify({"status": "error", "message": f"Cannot determine hostname for Access App for rule '{rule_key}'."}),
+                return jsonify({"status": "error", "message": f"Cannot determine hostname for Access App for rule '{rule_key}'."})
 
         rule_path = normalize_path_value(current_rule.get("path"))
         application_domain = hostname_for_access_app if not rule_path else f"{hostname_for_access_app}{rule_path}"
@@ -2829,6 +2846,7 @@ def update_rule_access_policy(rule_key):
             path_identifier = path_identifier.replace('/', '-').replace(' ', '-')
 
         current_access_app_id = current_rule.get("access_app_id")
+        ingress_was_allowed = bool(current_access_app_id or not current_rule.get("access_policy_required"))
         session_duration = data.get('session_duration', current_rule.get("access_session_duration", "24h"))
         app_launcher_visible = data.get('app_launcher_visible', current_rule.get("access_app_launcher_visible", False))
         allowed_idps_str = data.get('allowed_idps_str', current_rule.get("access_allowed_idps_str"))
@@ -2882,7 +2900,7 @@ def update_rule_access_policy(rule_key):
         
         elif new_policy_type == "authenticate_email":
             if not auth_email:
-                return jsonify({"status": "error", "message": "Auth Email required for 'authenticate_email' policy."}),
+                return jsonify({"status": "error", "message": "Auth Email required for 'authenticate_email' policy."})
             cf_access_policies = [
                 {"name": f"API Allow Email {auth_email}", "decision": "allow", "include": [{"email": {"email": auth_email}}]},
                 {"name": "API Deny Fallback", "decision": "deny", "include": [{"everyone": {}}]}
@@ -2891,7 +2909,7 @@ def update_rule_access_policy(rule_key):
         
         if new_policy_type in ["bypass", "authenticate_email"]:
             if not cf_access_policies:
-                return jsonify({"status": "error", "message": "Internal: No policies defined."}),
+                return jsonify({"status": "error", "message": "Internal: No policies defined."})
             
             new_config_hash = generate_access_app_config_hash(
                 final_policy_type_for_state, session_duration, app_launcher_visible,
@@ -2956,12 +2974,19 @@ def update_rule_access_policy(rule_key):
 
         if operation_successful:
             current_rule["access_policy_ui_override"] = True 
+            current_rule["access_policy_required"] = final_policy_type_for_state not in (None, "default_tld")
+            ingress_is_allowed = bool(current_rule.get("access_app_id") or not current_rule["access_policy_required"])
+            if ingress_was_allowed != ingress_is_allowed:
+                tunnel_refresh_id = current_rule.get("tunnel_id") or get_effective_tunnel_id()
             state_changed_locally = True 
 
         if state_changed_locally:
             save_state()
         
         final_rule_state = serialize_rule(current_rule)
+
+    if tunnel_refresh_id:
+        update_cloudflare_config(tunnel_refresh_id)
 
     if operation_successful:
         return jsonify({"status": "success", "message": f"Access policy for {rule_key} updated to {final_policy_type_for_state}.", "rule": final_rule_state}), 200
@@ -2977,11 +3002,11 @@ def revert_rule_access_policy_to_labels(rule_key):
     with state_lock:
         current_rule = managed_rules.get(rule_key)
         if not current_rule:
-            return jsonify({"status": "error", "message": f"Rule '{rule_key}' not found."}),
+            return jsonify({"status": "error", "message": f"Rule '{rule_key}' not found."})
         
         initial_rule_source = current_rule.get("source")
         if not current_rule.get("access_policy_ui_override", False):
-            return jsonify({"status": "info", "message": f"Access policy for '{rule_key}' is not UI-overridden. No action taken."}),
+            return jsonify({"status": "info", "message": f"Access policy for '{rule_key}' is not UI-overridden. No action taken."})
 
 
         if initial_rule_source == "manual":
@@ -2989,6 +3014,7 @@ def revert_rule_access_policy_to_labels(rule_key):
             current_rule["access_policy_ui_override"] = False
             current_rule["access_app_id"] = None
             current_rule["access_policy_type"] = None 
+            current_rule["access_policy_required"] = False
             current_rule["access_app_config_hash"] = None
             current_rule["access_session_duration"] = "24h" # Default
             current_rule["access_app_launcher_visible"] = False
@@ -3032,7 +3058,7 @@ def revert_rule_access_policy_to_labels(rule_key):
         if agent_inventory_contains_rule(containers, current_rule):
             from app.core.reconciler import reconcile_agent_report
             reconcile_agent_report(agent_id, containers)
-    return jsonify({"status": "success", "message": f"Access policy for '{rule_key}' reverted."}),
+    return jsonify({"status": "success", "message": f"Access policy for '{rule_key}' reverted."})
 
 @api_v2_bp.route('/tunnels/account', methods=['GET'])
 def get_account_tunnels_api():

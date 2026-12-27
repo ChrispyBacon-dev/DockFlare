@@ -188,6 +188,14 @@ def sync_access_group_to_reusable_policy(group_id):
             return None
         local_definition = normalize_managed_access_group(copy.deepcopy(group_definition))[0]
 
+    if local_definition.get("external_policy"):
+        policy_id = local_definition.get("cloudflare_policy_id") or local_definition.get("cf_policy_id")
+        if not policy_id:
+            logging.error("External access group '%s' has no Cloudflare policy ID", group_id)
+            return None
+        # Cloudflare owns this policy. Never replace its rules with a local snapshot.
+        return policy_id if get_reusable_policy(policy_id) else None
+
     is_system_policy = local_definition.get("system_policy", False)
     if is_system_policy and local_definition.get("policies"):
         original_policies = group_definition.get("policies") or [{}]
@@ -251,30 +259,17 @@ def sync_access_group_to_reusable_policy(group_id):
                 logging.debug(f"Policy '{policy_name}' already up-to-date - skipping update")
                 policy_data = existing_policy
         else:
-            logging.warning(f"Existing policy ID '{existing_policy_id}' not found on Cloudflare. Creating new policy.")
-            existing_policy_id = None
+            logging.error("Managed policy '%s' could not be verified by ID; refusing name-based adoption", group_id)
+            return None
 
     if not existing_policy_id:
-        existing_by_name = find_policy_by_name(policy_name)
-        if existing_by_name:
-            policy_id = existing_by_name.get("id")
-            logging.info(f"Found existing policy by name '{policy_name}' with ID '{policy_id}'. Updating.")
-            policy_data = update_reusable_policy(
-                policy_id,
-                policy_name,
-                decision,
-                include_rules,
-                exclude_rules=exclude_rules,
-                require_rules=require_rules
-            )
-        else:
-            policy_data = create_reusable_policy(
-                policy_name,
-                decision,
-                include_rules,
-                exclude_rules=exclude_rules,
-                require_rules=require_rules
-            )
+        policy_data = create_reusable_policy(
+            policy_name,
+            decision,
+            include_rules,
+            exclude_rules=exclude_rules,
+            require_rules=require_rules
+        )
 
     if policy_data and policy_data.get("id"):
         policy_id = policy_data.get("id")
@@ -322,10 +317,20 @@ def import_cloudflare_reusable_policies(sync_all=None):
     for policy in policies:
         policy_id = policy.get("id")
         policy_name = policy.get("name", "")
+        if not policy_id:
+            skipped_count += 1
+            continue
+
+        with state_lock:
+            linked_group_id = next(
+                (gid for gid, group in access_groups.items()
+                 if group.get("cloudflare_policy_id") == policy_id or group.get("cf_policy_id") == policy_id),
+                None,
+            )
 
         is_dockflare_managed = policy_name.startswith("DockFlare-AccessGroup-") or policy_name.startswith("DockFlare-")
 
-        if not is_dockflare_managed and not sync_all:
+        if not is_dockflare_managed and not sync_all and not linked_group_id:
             logging.debug(f"Skipping external policy (sync_all=false): {policy_name}")
             skipped_count += 1
             continue
@@ -343,7 +348,11 @@ def import_cloudflare_reusable_policies(sync_all=None):
             }
         }
 
-        if policy_name in system_policy_mapping:
+        if linked_group_id:
+            group_id = linked_group_id
+            display_name = policy_name
+            is_system_policy = bool(access_groups[group_id].get("system_policy"))
+        elif policy_name in system_policy_mapping:
             is_system_policy = True
             group_id = system_policy_mapping[policy_name]["id"]
             display_name = system_policy_mapping[policy_name]["display_name"]
@@ -380,20 +389,35 @@ def import_cloudflare_reusable_policies(sync_all=None):
         if require_rules:
             policy_definition["require"] = require_rules
 
+        if not linked_group_id and group_id in access_groups:
+            logging.warning("Policy '%s' has no known ownership link to access group '%s'; skipping import", policy_name, group_id)
+            skipped_count += 1
+            continue
+
         if group_id in access_groups:
             existing_group = access_groups[group_id]
-            if (
-                existing_group.get("cloudflare_policy_id") == policy_id
-                and existing_group.get("cf_policy_id") == policy_id
-            ):
-                logging.debug(f"Access group '{group_id}' already linked to policy '{policy_id}'")
+            if not existing_group.get("external_policy") and linked_group_id:
+                # A locally owned group must not be replaced by an import snapshot.
                 skipped_count += 1
                 continue
             already_linked = existing_group.get("cloudflare_policy_id") == policy_id
+            if existing_group.get("cloudflare_policy_id") not in (None, policy_id):
+                logging.warning("Policy name '%s' collides with access group '%s'; refusing to replace its ID", policy_name, group_id)
+                skipped_count += 1
+                continue
+            changed = (
+                existing_group.get("policies") != [policy_definition]
+                or existing_group.get("cloudflare_policy_id") != policy_id
+                or existing_group.get("cf_policy_id") != policy_id
+                or existing_group.get("display_name") != display_name
+                or not existing_group.get("external_policy")
+            )
             existing_group["cloudflare_policy_id"] = policy_id
             existing_group["cf_policy_id"] = policy_id
+            existing_group["policies"] = [policy_definition]
+            existing_group["display_name"] = display_name
             existing_group["allowed_idps"] = login_method_ids([policy_definition])
-            if not is_dockflare_managed:
+            if not is_system_policy:
                 existing_group["external_policy"] = True
             # Update system_policy flag if this is a system policy
             if is_system_policy:
@@ -403,7 +427,10 @@ def import_cloudflare_reusable_policies(sync_all=None):
                 logging.info(f"Backfilled cf_policy_id for access group '{group_id}' (policy ID '{policy_id}')")
             else:
                 logging.info(f"Updated existing access group '{group_id}' with policy ID '{policy_id}'")
-            updated_count += 1
+            if changed:
+                updated_count += 1
+            else:
+                skipped_count += 1
         else:
             new_group = {
                 "id": group_id,
@@ -416,7 +443,7 @@ def import_cloudflare_reusable_policies(sync_all=None):
                 "cloudflare_policy_id": policy_id,
                 "cf_policy_id": policy_id
             }
-            if not is_dockflare_managed:
+            if not is_system_policy:
                 new_group["external_policy"] = True
             if is_system_policy:
                 new_group["system_policy"] = True
@@ -446,6 +473,9 @@ def delete_access_group_and_policy(group_id):
         return False
 
     group = copy.deepcopy(access_groups[group_id])
+    if group.get("external_policy") or group.get("system_policy"):
+        logging.warning("Refusing to delete externally owned or system policy '%s'", group_id)
+        return False
     policy_id = group.get("cloudflare_policy_id")
 
     if policy_id:

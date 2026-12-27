@@ -46,7 +46,7 @@ from app.core.access_manager import (
     delete_cloudflare_access_application 
 )
 from app.core.tunnel_manager import get_tunnel_operation_lock, update_cloudflare_config
-from app.core.utils import get_rule_key, get_source_rule_key, get_label
+from app.core.utils import get_rule_key, get_source_rule_key, get_label, requires_access_application
 from app.core import notification_manager
 
 def _get_hostname_configs_from_container(container_obj):
@@ -84,7 +84,7 @@ def _get_hostname_configs_from_container(container_obj):
             default_access_policy_type = None
         else:
             logging.warning(f"RECONCILER: Cannot migrate 'dockflare.access.policy=authenticate' for {container_name_val}. Cloudflare account email not available. Skipping access policy creation. Use 'dockflare.access.group=<group>' instead.")
-            default_access_policy_type = None
+            # Keep the requested policy so ingress stays blocked until it can be applied.
 
     if default_access_groups:
         default_access_group = [gid.strip() for gid in default_access_groups.split(',')]
@@ -361,13 +361,18 @@ def reconcile_agent_report(agent_id, reported_containers):
                         if existing.get("tunnel_name") != agent_record.get("assigned_tunnel_name"):
                             existing["tunnel_name"] = agent_record.get("assigned_tunnel_name")
                             changed = True
+                        if not existing.get("access_policy_ui_override", False):
+                            required = requires_access_application(desired)
+                            if bool(existing.get("access_policy_required")) != required:
+                                existing["access_policy_required"] = required
+                                changed = True
                         if changed:
                             restored_any = True
                             logging.info(f"[Reconcile-Agent] Updated rule {rule_key} from agent {agent_id} report.")
                         tunnel_fields = (
                             "hostname", "path", "service", "zone_id", "no_tls_verify",
                             "origin_server_name", "http_host_header", "http2_origin",
-                            "disable_chunked_encoding", "match_sni_to_host", "tunnel_id",
+                            "disable_chunked_encoding", "match_sni_to_host", "tunnel_id", "access_policy_required",
                         )
                         if (
                             original_existing.get("status") != existing.get("status")
@@ -390,6 +395,7 @@ def reconcile_agent_report(agent_id, reported_containers):
                             "origin_server_name": desired.get("origin_server_name"),
                             "http_host_header": desired.get("http_host_header"),
                             "access_app_id": None,
+                            "access_policy_required": requires_access_application(desired),
                             "access_policy_type": None,
                             "access_app_config_hash": None,
                             "access_policy_ui_override": False,
@@ -638,6 +644,7 @@ def _run_reconciliation_logic():
                         "origin_server_name": desired_details.get("origin_server_name"),
                         "http_host_header": desired_details.get("http_host_header"),
                         "access_app_id": None, "access_policy_type": None, "access_app_config_hash": None,
+                        "access_policy_required": requires_access_application(desired_details),
                         "access_policy_ui_override": False, "rule_ui_override": False, "source": "docker",
                         "access_group_id": None,
                         "tunnel_name": master_tunnel_name,
@@ -700,6 +707,11 @@ def _run_reconciliation_logic():
                     if existing_rule.get("tunnel_id") != effective_tunnel_id:
                         existing_rule["tunnel_id"] = effective_tunnel_id
                         changed_in_reconcile = True
+                    if not existing_rule.get("access_policy_ui_override", False):
+                        required = requires_access_application(desired_details)
+                        if bool(existing_rule.get("access_policy_required")) != required:
+                            existing_rule["access_policy_required"] = required
+                            changed_in_reconcile = True
 
                     existing_rule["source"] = "docker" 
                     if changed_in_reconcile:
@@ -707,7 +719,7 @@ def _run_reconciliation_logic():
                     tunnel_fields = (
                         "hostname", "path", "service", "zone_id", "no_tls_verify",
                         "origin_server_name", "http_host_header", "http2_origin",
-                        "disable_chunked_encoding", "match_sni_to_host", "tunnel_id",
+                        "disable_chunked_encoding", "match_sni_to_host", "tunnel_id", "access_policy_required",
                     )
                     if (
                         original_existing_rule.get("status") != existing_rule.get("status")
@@ -761,11 +773,21 @@ def _run_reconciliation_logic():
 
         policy_state_changed = False
         for rule_key, details in policy_jobs_map.items():
-            if handle_access_policy_from_labels(rule_key, copy.deepcopy(details)):
-                policy_state_changed = True
+            try:
+                if handle_access_policy_from_labels(rule_key, copy.deepcopy(details)):
+                    policy_state_changed = True
+            except Exception:
+                logging.exception("[Reconcile] Access policy processing failed for %s", rule_key)
+                notification_manager.emit(
+                    "cloudflare.access_failure",
+                    rule_key,
+                    {"hostname": details.get("hostname"), "path": details.get("path"),
+                     "operation": "apply policy", "source": "docker"},
+                )
 
         if policy_state_changed:
             state_changed_locally = True
+            needs_tunnel_config_update = True
 
         if state_changed_locally:
             current_app.reconciliation_info["status"] = "Saving reconciled state..."
@@ -868,6 +890,19 @@ def _run_reconciliation_logic():
         duration = current_app.reconciliation_info["completed_at"] - current_app.reconciliation_info["start_time"]
         logging.info(f"[Reconcile Thread] Reconciliation complete. Duration: {duration:.2f}s. Status: {current_app.reconciliation_info['status']}")
 
+def _run_reconciliation_guarded():
+    try:
+        _run_reconciliation_logic()
+    except Exception:
+        logging.exception("[Reconcile Thread] Unexpected reconciliation failure")
+        from app import app as main_app
+        info = getattr(main_app, "reconciliation_info", None)
+        if isinstance(info, dict):
+            info["in_progress"] = False
+            info["status"] = "Reconciliation failed; see logs."
+            info["completed_at"] = time.time()
+
+
 def reconcile_state_threaded(): 
     if not docker_client:
         logging.warning("Docker client unavailable, skipping reconciliation.")
@@ -887,7 +922,7 @@ def reconcile_state_threaded():
         return
 
     reconcile_thread = threading.Thread(
-        target=_run_reconciliation_logic, 
+        target=_run_reconciliation_guarded,
         name="ReconciliationThread",
         daemon=True
     )

@@ -31,7 +31,7 @@ Stack di bawah ini menjalankan `docker-socket-proxy`, menyiapkan persistent volu
 ```yaml
 services:
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.4.1
+    image: tecnativa/docker-socket-proxy:3.4
     container_name: docker-socket-proxy
     restart: unless-stopped
     logging:
@@ -52,7 +52,7 @@ services:
       - dockflare-internal
 
   dockflare-init:
-    image: alpine:3.20
+    image: alpine:3.24
     command: ["sh", "-c", "chown -R ${DOCKFLARE_UID:-65532}:${DOCKFLARE_GID:-65532} /app/data"]
     volumes:
       - dockflare_data:/app/data

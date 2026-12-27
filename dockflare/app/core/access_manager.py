@@ -295,8 +295,14 @@ def get_access_group_allowed_idps(group_ids):
                 allowed_idps.append(idp_id)
     return allowed_idps or None
 
+class AccessPolicyResolutionError(ValueError):
+    """The requested Access groups cannot be applied without changing protection."""
+
 def resolve_access_group_policies(group_ids, prefer_reusable):
     from app.core import reusable_policies
+
+    if not group_ids:
+        raise AccessPolicyResolutionError("No Access groups were selected")
 
     with state_lock:
         groups = {
@@ -304,6 +310,17 @@ def resolve_access_group_policies(group_ids, prefer_reusable):
             if access_groups.get(group_id) else None
             for group_id in group_ids
         }
+
+    missing = [group_id for group_id, group in groups.items() if not group]
+    if missing:
+        raise AccessPolicyResolutionError(f"Access groups not found: {', '.join(missing)}")
+    empty = [group_id for group_id, group in groups.items() if not effective_access_policies(group)]
+    if empty:
+        raise AccessPolicyResolutionError(f"Access groups have no usable policies: {', '.join(empty)}")
+
+    external_ids = [group_id for group_id, group in groups.items() if group.get("external_policy")]
+    if external_ids and (not prefer_reusable or any(len(effective_access_policies(group)) != 1 for group in groups.values())):
+        raise AccessPolicyResolutionError("External Access groups require reusable policy references")
 
     if prefer_reusable and all(
         groups.get(group_id) and len(effective_access_policies(groups[group_id])) == 1
@@ -313,19 +330,15 @@ def resolve_access_group_policies(group_ids, prefer_reusable):
         for group_id in group_ids:
             policy_id = reusable_policies.sync_access_group_to_reusable_policy(group_id)
             if not policy_id:
-                break
+                raise AccessPolicyResolutionError(f"Cloudflare policy could not be verified for Access group '{group_id}'")
             policy_ids.append(policy_id)
-        if len(policy_ids) == len(group_ids):
-            return policy_ids, True
+        return policy_ids, True
 
     policies = []
     for group_id in group_ids:
         group = groups.get(group_id)
         if group:
             policies.extend(effective_access_policies(group))
-        else:
-            logging.warning(f"Access Group '{group_id}' not found or has no policies.")
-
     if any(policy.get("decision") == "allow" for policy in policies):
         policies.append({"name": "Default Deny", "decision": "deny", "include": [{"everyone": {}}]})
 
@@ -387,26 +400,14 @@ def handle_access_policy_from_labels(rule_key, hostname_config_item):
             desired_allowed_idps = get_access_group_allowed_idps(desired_access_group_ids)
             desired_auto_redirect = first_group_def.get("auto_redirect_to_identity", False)
 
-        cf_access_policies_or_ids, use_reusable = resolve_access_group_policies(
-            desired_access_group_ids,
-            config.USE_REUSABLE_POLICIES
-        )
-
-        if not cf_access_policies_or_ids:
-            logging.warning(f"Skipping access app creation for {application_domain}; no policies resolved for groups {desired_access_group_ids}")
-            if current_access_app_id_from_state:
-                if delete_cloudflare_access_application(current_access_app_id_from_state):
-                    rule_working.update({"access_app_id": None, "access_policy_type": None, "access_app_config_hash": None, "access_group_id": None})
-                    local_state_changed_by_access_policy = True
-            elif rule_working.get("access_policy_type") or rule_working.get("access_group_id"):
-                rule_working.update({"access_app_id": None, "access_policy_type": None, "access_app_config_hash": None, "access_group_id": None})
-                local_state_changed_by_access_policy = True
-            if local_state_changed_by_access_policy:
-                with state_lock:
-                    current_rule = managed_rules.get(rule_key)
-                    if current_rule:
-                        current_rule.update({"access_app_id": rule_working.get("access_app_id"), "access_policy_type": rule_working.get("access_policy_type"), "access_app_config_hash": rule_working.get("access_app_config_hash"), "access_group_id": rule_working.get("access_group_id")})
-            return local_state_changed_by_access_policy
+        try:
+            cf_access_policies_or_ids, use_reusable = resolve_access_group_policies(
+                desired_access_group_ids,
+                config.USE_REUSABLE_POLICIES
+            )
+        except AccessPolicyResolutionError as exc:
+            logging.error("Access policy resolution failed for %s: %s. Existing Access app left unchanged.", application_domain, exc)
+            return False
 
         new_config_hash = generate_access_app_config_hash(
             policy_type=policy_source_type, session_duration=desired_session_duration,
@@ -468,31 +469,11 @@ def handle_access_policy_from_labels(rule_key, hostname_config_item):
 
         if not cf_access_policies_or_ids:
             if policy_source_type == "bypass":
-                logging.warning(f"ACCESS_MANAGER: Unexpected 'bypass' policy type reached access_manager for {application_domain}. This should have been migrated to access.group=bypass. Skipping access policy creation.")
-                if current_access_app_id_from_state:
-                    logging.info(f"Deleting existing Access App {current_access_app_id_from_state} for {application_domain} since bypass should not have an access app.")
-                    if delete_cloudflare_access_application(current_access_app_id_from_state):
-                        rule_working.update({"access_app_id": None, "access_policy_type": None, "access_app_config_hash": None, "access_group_id": None})
-                        local_state_changed_by_access_policy = True
-                if local_state_changed_by_access_policy:
-                    with state_lock:
-                        current_rule = managed_rules.get(rule_key)
-                        if current_rule:
-                            current_rule.update({"access_app_id": rule_working.get("access_app_id"), "access_policy_type": rule_working.get("access_policy_type"), "access_app_config_hash": rule_working.get("access_app_config_hash"), "access_group_id": rule_working.get("access_group_id")})
-                return local_state_changed_by_access_policy
+                logging.warning(f"ACCESS_MANAGER: Legacy 'bypass' policy for {application_domain} could not be migrated. Existing Access App left untouched.")
+                return False
             elif policy_source_type == "authenticate":
-                logging.warning(f"ACCESS_MANAGER: Unexpected 'authenticate' policy type reached access_manager for {application_domain}. This should have been migrated to access.group=authenticated-default. Skipping access policy creation.")
-                if current_access_app_id_from_state:
-                    logging.info(f"Deleting existing Access App {current_access_app_id_from_state} for {application_domain} since it should use authenticated-default group.")
-                    if delete_cloudflare_access_application(current_access_app_id_from_state):
-                        rule_working.update({"access_app_id": None, "access_policy_type": None, "access_app_config_hash": None, "access_group_id": None})
-                        local_state_changed_by_access_policy = True
-                if local_state_changed_by_access_policy:
-                    with state_lock:
-                        current_rule = managed_rules.get(rule_key)
-                        if current_rule:
-                            current_rule.update({"access_app_id": rule_working.get("access_app_id"), "access_policy_type": rule_working.get("access_policy_type"), "access_app_config_hash": rule_working.get("access_app_config_hash"), "access_group_id": rule_working.get("access_group_id")})
-                return local_state_changed_by_access_policy
+                logging.warning(f"ACCESS_MANAGER: Legacy 'authenticate' policy for {application_domain} could not be migrated. Existing Access App left untouched.")
+                return False
             else:
                 logging.error(
                     f"ACCESS_MANAGER: Refusing to create or update Access App for {application_domain}. "
@@ -508,7 +489,10 @@ def handle_access_policy_from_labels(rule_key, hostname_config_item):
             desired_allowed_idps_str, desired_auto_redirect, desired_custom_rules_str
         )
 
-    needs_api_action = rule_working.get("access_app_config_hash") != new_config_hash
+    needs_api_action = (
+        rule_working.get("access_app_config_hash") != new_config_hash
+        or not rule_working.get("access_app_id")
+    )
 
     if needs_api_action:
         effective_app_id = rule_working.get("access_app_id")

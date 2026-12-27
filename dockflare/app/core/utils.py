@@ -76,6 +76,12 @@ def normalize_access_group_value(value):
     return [str(value)]
 
 
+def requires_access_application(config_item):
+    """Whether the desired rule needs its own Access app before ingress is published."""
+    policy_type = config_item.get("access_policy_type")
+    return bool(config_item.get("access_group")) or bool(policy_type and policy_type != "default_tld")
+
+
 def normalize_path_value(value):
     if value is None:
         return ""

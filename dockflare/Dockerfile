@@ -14,7 +14,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 # dockflare/Dockerfile
-FROM node:20-alpine AS frontend-builder
+FROM node:24-alpine AS frontend-builder
 LABEL stage=frontend-builder
 WORKDIR /usr/src/app
 COPY package.json package-lock.json* ./
@@ -33,7 +33,7 @@ RUN echo "DEBUG: Contents of /usr/src/app/app/static AFTER npm run build:css:" &
 RUN echo "DEBUG: Specifically checking for /usr/src/app/app/static/css/output.css AFTER npm run build:css:"
 RUN ls -l /usr/src/app/app/static/css/output.css || echo "/usr/src/app/app/static/css/output.css NOT FOUND after build"
 
-FROM python:3.13-slim AS runtime
+FROM python:3.13.18-slim AS runtime
 ARG DOCKFLARE_UID=65532
 ARG DOCKFLARE_GID=65532
 ENV PYTHONDONTWRITEBYTECODE=1

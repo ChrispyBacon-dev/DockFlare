@@ -42,6 +42,8 @@ def get_tunnel_operation_lock(tunnel_id):
 
 
 def is_rule_ingress_eligible(rule, now=None):
+    if rule.get("access_policy_required") and not rule.get("access_app_id"):
+        return False
     if rule.get("status") == "active":
         return True
     if rule.get("status") != "pending_deletion":
