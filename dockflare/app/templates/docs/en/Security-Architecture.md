@@ -7,6 +7,7 @@ This document explains how DockFlare secures both the Master node and enrolled A
 - **Master as Source of Truth** – The DockFlare Master holds all Cloudflare credentials and policy definitions. Agents never manage API tokens; they execute instructions received over an authenticated channel.
 - **Per-Agent API Keys** – Enrolment requires a unique API key minted by the Master. Keys are stored in the encrypted `agent_keys.dat` store along with metadata (owner, timestamps, status) so they can be rotated or revoked at any time.
 - **Master API Protection** – Administrative endpoints (web UI, `/api/v2/*`) require either a valid session or the master API key. Tokens are redacted from responses and logs and can be rotated without restarting the stack.
+- **Fail-closed Access publishing** – A rule that requires an Access application is withheld from tunnel ingress until that application exists. Policy resolution failures leave existing Access applications untouched, Cloudflare-owned and system policies are read-only in DockFlare, and secret fields are redacted from Cloudflare API logs.
 
 ## 2. Encrypted Configuration & Key Management
 

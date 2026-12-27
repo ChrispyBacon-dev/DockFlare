@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Prehľad e-mailovej sady
 
 DockFlare Email je plne samostatne hostovaný, suverénny e-mailový systém postavený na tvojej existujúcej infraštruktúre DockFlare. Je navrhnutý tak, aby ponúkol pohodlie cloudového e-mailu so súkromím a kontrolou samostatného hostovania.

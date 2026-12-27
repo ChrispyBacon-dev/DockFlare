@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Ladenie výkonu
 
 Pre veľkú väčšinu používateľov ponúkajú predvolené nastavenia DockFlare dobrú rovnováhu medzi výkonom a využitím zdrojov. V naozaj veľkých alebo vysoko dynamických prostrediach však môžeš ťažiť z doladenia niektorých pokročilých parametrov súvisiacich s výkonom.

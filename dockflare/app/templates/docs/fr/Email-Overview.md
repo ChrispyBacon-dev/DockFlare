@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Vue d'ensemble de la Suite e-mail
 
 DockFlare Email est un système de messagerie souverain, entièrement auto-hébergé, construit sur votre infrastructure DockFlare existante. Il offre la commodité d'un service de messagerie cloud tout en vous garantissant confidentialité et contrôle total de vos données.

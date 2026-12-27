@@ -19,8 +19,8 @@ The first page you see after logging in is the main dashboard. This is your cent
 
 The UI gives you full control over your ingress rules.
 
-*   **Add Manual Rule:** The "Add Manual Rule" button lets you create ingress rules for services that are not running in Docker (e.g., a service on another machine in your LAN). The form allows you to specify the hostname, service URL, and optionally apply an Access Group.
-*   **Edit any Rule:** The "Manage Rule" button next to every rule opens a modal where you can change its configuration. This is how you can apply a UI override to a rule that was originally created from Docker labels.
+*   **Add Manual Rule:** The "Add Manual Rule" button lets you create ingress rules for services that are not running in Docker (e.g., a service on another machine in your LAN). The form allows you to specify the hostname, service URL, and optionally apply an Access Group. A rule that requires an Access application is only published to tunnel ingress after that application has been created.
+*   **Edit any Rule:** The "Manage Rule" button next to every rule opens a modal where you can change its configuration. This is how you can apply a UI override to a rule that was originally created from Docker labels. If an Access policy change requires an Access application that cannot be created, the edit is rejected and the rule keeps its previous state.
 *   **Revert to Labels:** If a rule from Docker has a UI override, a "Revert to Labels" button will appear, allowing you to discard your manual changes and let the rule be controlled by its Docker labels again.
 
 ## Access Policies Page
@@ -31,12 +31,12 @@ This page is the central location for managing your reusable **Access Groups** a
 
 From the Access Groups section, you can:
 *   **Create** new Access Groups using the two-tab modal (Authenticated vs Public). Guidance banners update per tab so you understand when DockFlare will emit a Cloudflare `allow` or `bypass` decision.
-*   **Edit** existing Access Groups. The modal enforces mode-specific validation (emails required for Authenticated) and keeps Geo/IP settings visible for both modes.
-*   **Delete** Access Groups that are no longer in use (system policies like `public-default-bypass` cannot be deleted).
-*   **Sync from Cloudflare** to import existing DockFlare reusable policies from your account.
+*   **Edit** existing DockFlare-managed Access Groups. The modal enforces mode-specific validation (emails required for Authenticated) and keeps Geo/IP settings visible for both modes. External (Cloudflare-owned) and system policies are read-only and cannot be edited here.
+*   **Delete** Access Groups that are no longer in use (system policies like `public-default-bypass` and external policies cannot be deleted).
+*   **Sync from Cloudflare** to import DockFlare reusable policies and refresh linked external policies from your account. Unlinked external policies are only imported when `SYNC_ALL_CLOUDFLARE_POLICIES=true`.
 *   Use the action menu beside each entry to open the matching policy directly in the Cloudflare dashboard via the Cloudflare icon shortcut.
 
-**Note:** The `public-default-bypass` system policy is automatically created and managed by DockFlare. All services using "Bypass" access reference this single policy, keeping your Cloudflare dashboard clean.
+**Note:** The `public-default-bypass` system policy is automatically created and managed by DockFlare. All services using "Bypass" access reference this single policy, keeping your Cloudflare dashboard clean. External policies remain owned and edited in Cloudflare Zero Trust; they are read-only in DockFlare. If an Access application cannot be created, the rule is withheld from tunnel ingress until it can be — see [Access Policy Best Practices](Access-Policy-Best-Practices.md#fail-closed-access-protection).
 
 ### Zone Default Policies (*.tld Wildcards)
 

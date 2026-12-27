@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # ID-Provider
 
 > **📌 Wichtig:** Die Aaleitig erklärt, wie du **ID-Provider für Cloudflare Access Policies** iirichtisch, zum dini Dienscht u Aawändige z schütze. Wänn du OAuth/OIDC für d **Aamäldig a dr DockFlare Web UI** iirichte wotsch, lueg stattdesse i [OAuth-Provider iirichte](OAuth-Provider-Setup.md).

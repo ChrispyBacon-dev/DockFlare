@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Comprender la Graceful Deletion
 
 Cuando detienes un contenedor administrado por DockFlare, puedes notar que su nombre de host público correspondiente no se desconecta inmediatamente. Esto se debe a una función llamada **Graceful Deletion**.

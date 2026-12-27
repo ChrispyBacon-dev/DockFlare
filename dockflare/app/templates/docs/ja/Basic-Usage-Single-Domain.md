@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 基本的な使い方（単一ドメイン）
 
 このガイドでは、DockFlare の最も一般的な使い方として、単一の Docker コンテナを公開ホスト名でインターネットに公開する手順を説明します。

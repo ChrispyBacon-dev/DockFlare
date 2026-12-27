@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # 容器标签参考
 
 DockFlare 主要通过附加到容器的 Docker 标签进行配置。此页面提供所有支持的标签的综合参考。

@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Verwendung der Web-UI
 
 Die DockFlare Web-UI ist ein mächtiges Werkzeug zur Verwaltung, Überwachung und Konfiguration Ihrer Dienste. Sie bietet eine benutzerfreundliche Oberfläche für Aufgaben, die über einfache Docker-Label-Konfigurationen hinausgehen.

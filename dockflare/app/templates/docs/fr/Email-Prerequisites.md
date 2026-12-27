@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Prérequis et configuration de la Suite e-mail
 
 Avant d'activer la Suite e-mail, assurez-vous que votre environnement et votre compte Cloudflare sont correctement configurés.

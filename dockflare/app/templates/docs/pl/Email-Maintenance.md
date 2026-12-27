@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Konserwacja i rozwiązywanie problemów
 
 DockFlare Email jest zaprojektowany z myślą o niskich wymaganiach konserwacyjnych, ale zrozumienie procedur tworzenia kopii zapasowych i typowych problemów jest ważne dla długoterminowej niezawodności.

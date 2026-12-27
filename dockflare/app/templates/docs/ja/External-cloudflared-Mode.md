@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 外部 `cloudflared` モード
 
 DockFlare は、`cloudflared` エージェントを自分で管理したいユーザー向けに、高度な「外部 `cloudflared` モード」を提供します。

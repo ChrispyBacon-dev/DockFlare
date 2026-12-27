@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # A DockFlare mitwirke
 
 Merci, wänn du bi DockFlare mitchaue wotsch. Biiträg us dr Community si wertvou, egal ob s um Bugs, Doku oder Code geit.

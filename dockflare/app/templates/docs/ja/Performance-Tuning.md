@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # パフォーマンスチューニング
 
 ほとんどのユーザーにとって、DockFlare のデフォルト設定はパフォーマンスとリソース使用量のバランスが良好です。ただし、非常に大規模な環境やコンテナの増減が激しい環境では、いくつかの高度なパラメータを調整すると改善する場合があります。

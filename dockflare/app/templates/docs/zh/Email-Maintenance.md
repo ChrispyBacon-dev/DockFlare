@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # 维护与故障排除
 
 DockFlare Email 的设计目标是低维护成本，但了解备份处理方式和常见问题对于长期可靠性至关重要。

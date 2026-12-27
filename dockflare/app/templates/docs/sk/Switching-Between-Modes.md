@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Prepínanie medzi režimami
 
 DockFlare môžeš kedykoľvek prepnúť medzi **interným** (predvoleným) a **externým** režimom `cloudflared`. Táto príručka vysvetľuje postup na hladký prechod.

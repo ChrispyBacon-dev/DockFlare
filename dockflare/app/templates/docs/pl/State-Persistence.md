@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Trwałość stanu
 
 DockFlare to aplikacja stanowa. Musi śledzić usługi, którymi zarządza, zastąpienia interfejsu użytkownika i inne szczegóły konfiguracji. Ten stan jest utrwalany na dysku, aby mieć pewność, że konfiguracja nie zostanie utracona w przypadku ponownego uruchomienia lub ponownego utworzenia kontenera DockFlare.

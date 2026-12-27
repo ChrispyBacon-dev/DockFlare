@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Politica di sicurezza dei contenuti (CSP)
 
 ## Che cos'è una politica di sicurezza dei contenuti?

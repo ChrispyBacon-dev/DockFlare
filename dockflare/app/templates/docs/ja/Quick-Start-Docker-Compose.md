@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # クイックスタート (Docker Compose)
 
 このガイドでは、強化された socket proxy と rootless Master 構成で DockFlare を最短で起動する手順を説明します。

@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Zrozumienie Graceful Deletion
 
 Kiedy zatrzymasz kontener zarządzany przez DockFlare, możesz zauważyć, że odpowiadająca mu publiczna nazwa hosta nie przechodzi natychmiast w tryb offline. Dzieje się tak dzięki funkcji **Graceful Deletion**.

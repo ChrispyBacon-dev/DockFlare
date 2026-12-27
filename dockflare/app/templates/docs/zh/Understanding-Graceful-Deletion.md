@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # 理解优雅删除
 
 当您停止由 DockFlare 管理的容器时，您可能会注意到其相应的公共主机名不会立即离线。这是由于一项名为 **Graceful Deletion** 的功能所致。

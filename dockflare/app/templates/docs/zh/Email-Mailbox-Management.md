@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 邮箱与配额管理
 
 邮件页面上的 **邮箱管理** 卡片用于控制谁可以接收邮件以及允许使用多少存储空间。

@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # ドメインのセットアップと設定
 
 `email` プロファイルで Docker コンテナが起動したら、DockFlare Web UI で自動セットアッププロセスを開始できます。

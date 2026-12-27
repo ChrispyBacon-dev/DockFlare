@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # DNS-Zone verwalte
 
 DockFlare cha DNS-Iiträg über mehri Domains, also mehri Cloudflare-Zone im gliiche Account, verwalte. So chasch du Dienscht uf `service-a.domain-one.com` u `service-b.another-domain.org` mit dr glyche DockFlare-Instanz fahre.

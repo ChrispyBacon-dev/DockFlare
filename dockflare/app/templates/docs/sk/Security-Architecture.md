@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Bezpečnostná architektúra a spevnenie DockFlare
 
 Tento dokument vysvetľuje, ako DockFlare zabezpečuje hlavný uzol (Master) aj zaregistrovaných agentov v DockFlare 3.0+. Dopĺňa bezpečnostný audit tým, že katalogizuje ochranné mechanizmy zabudované v DockFlare a načrtáva odporúčané prevádzkové postupy.

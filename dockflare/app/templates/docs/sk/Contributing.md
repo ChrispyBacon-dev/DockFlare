@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Prispievanie do DockFlare
 
 Predovšetkým ďakujeme, že zvažuješ prispieť do DockFlare! Komunitné príspevky majú nesmiernu hodnotu. Tento dokument uvádza niekoľko pokynov pre prispievanie.

@@ -158,49 +158,45 @@ This means you can have a restrictive zone default policy and still create speci
 
 DockFlare displays three types of policies in the Access Policies page, each with a visual badge:
 
-- **🟦 DockFlare** - Policies created and managed by DockFlare (prefix: `DockFlare-`)
-- **🟪 External** - Policies created outside DockFlare (manual or other tools)
-- **🟧 System** - Non-deletable system policies (`public-default-bypass`, `authenticated-default`)
+- **🟦 DockFlare** - Access Groups owned and managed by DockFlare. The local definition is the source of truth and is synced out to a reusable Cloudflare policy.
+- **🟪 External** - Policies created outside DockFlare (manually or by other tools). DockFlare can import, reference and apply them, but they are **read-only** here.
+- **🟧 System** - Built-in read-only policies (`public-default-bypass`, `authenticated-default`) that DockFlare maintains automatically.
 
 ### Syncing External Policies
 
-By default, DockFlare only imports policies with the `DockFlare-` prefix. This keeps your policy list clean and focused on container infrastructure.
+DockFlare refreshes an external policy only when it is already linked to a local Access Group by a verified Cloudflare policy ID. Imports never adopt a policy by name alone and never overwrite a locally owned Access Group.
 
-**To sync ALL Cloudflare policies** (including those created manually):
+By default, DockFlare lists policies with the `DockFlare-` prefix plus any external policies already linked to your Access Groups. To list **all** reusable policies in your Cloudflare account:
 
-1. Set the environment variable: `SYNC_ALL_CLOUDFLARE_POLICIES=true`
+1. Set the environment variable `SYNC_ALL_CLOUDFLARE_POLICIES=true`
 2. Restart DockFlare
 3. Click **"Sync from Cloudflare"** on the Access Policies page
 
 External policies will appear with a purple **"External"** badge.
+
+Linked external policies are matched by Cloudflare policy ID, so renaming one in Cloudflare does not break the link. The remote policy's rules are refreshed into the local snapshot for that group, but the policy itself stays Cloudflare-owned and read-only in DockFlare.
 
 ### Why Import External Policies?
 
 **Pros:**
 - Complete visibility of your entire Cloudflare Access setup
 - Reuse existing policies without recreating them
-- Centralized management in one interface
-- Apply any policy to any service (DockFlare-managed or not)
+- Apply an external policy to any DockFlare-managed service
+- External policies stay owned and edited in Cloudflare, so importing them cannot silently change their rules
 
 **Cons:**
 - Longer policy list if you have many external policies
-- Risk of accidentally modifying policies used by non-DockFlare services
+- External policies cannot be edited or deleted from DockFlare; use Cloudflare Zero Trust for changes
 
-### Organizing Your Policies
+### Ownership and Renaming
 
-**Pro Tip:** Rename external policies in Cloudflare to use the `DockFlare-` prefix
+Policy ownership is determined by DockFlare's local group state and the stored Cloudflare policy ID, not by the policy's display name.
 
-You can organize external policies by renaming them in the Cloudflare dashboard:
+- Renaming an external policy in Cloudflare to the `DockFlare-` prefix does **not** make it a DockFlare-managed policy. It remains External.
+- Cloudflare-side edits to a DockFlare-managed Access Group are not pulled back into DockFlare. Update that Access Group in DockFlare instead; DockFlare will sync the local definition to Cloudflare.
+- To create a DockFlare-managed reusable policy, create an Access Group in DockFlare and let it sync to Cloudflare.
 
-1. Open the policy in **Cloudflare Zero Trust**
-2. Rename it to use `DockFlare-` prefix (e.g., `DockFlare-LegacyVPN` or `DockFlare-ThirdPartyApp`)
-3. Click **"Sync from Cloudflare"** in DockFlare
-4. The policy now appears as a **DockFlare-managed** policy (blue badge)
-
-This allows you to:
-- ✅ Group all DockFlare-visible policies with consistent naming
-- ✅ Filter and sort policies by type
-- ✅ Distinguish "managed by DockFlare" from "just visible in DockFlare"
+The `DockFlare-` prefix is a naming convention for your own organization; it is not proof of ownership.
 
 ### Filtering Policies
 
@@ -213,38 +209,43 @@ Use the **Filter** dropdown to view specific policy types:
 
 ### Safety Features
 
-**External Policy Protection:**
+**Read-only external and system policies:**
 
-When deleting or editing external policies, DockFlare displays a warning:
+Cloudflare-owned and system policies are read-only in DockFlare. The Access Policies page disables edit and delete for them, and DockFlare's routes and helpers refuse those operations server-side. To change an external policy, edit it in **Cloudflare Zero Trust** (or create a DockFlare-managed Access Group as a replacement). This prevents DockFlare from overwriting policies that are used by applications outside DockFlare.
 
-> ⚠️ WARNING: This is an EXTERNAL policy not created by DockFlare.
->
-> Modifying this policy may affect services outside of DockFlare.
->
-> Are you absolutely sure?
+### Fail-Closed Access Protection
 
-This prevents accidental changes to policies managed by other tools or manual configurations.
+DockFlare will not publish a rule to tunnel ingress until any required Access application exists:
+
+- A rule that requires an Access application (via `dockflare.access.group`, `dockflare.access.groups`, or a non-`default_tld` policy label) is left out of Cloudflare tunnel ingress until its Access application has been created and recorded. The rule is not served while it is missing protection.
+- If an Access Group is missing, has no usable policies, or an external policy cannot be verified, DockFlare logs a resolution error and leaves the existing Access application untouched instead of deleting or overwriting it.
+- Manual rules created or edited in the Web UI or API are rejected (or rolled back) if their Access application cannot be created.
+- Legacy `dockflare.access.policy=authenticate` cannot be migrated when no Cloudflare account email is configured. The rule stays withheld from ingress until you switch it to an Access Group such as `authenticated-default` and reconciliation succeeds.
+
+Once the Access application exists, DockFlare restores the ingress entry automatically on the next reconciliation or policy update. Check the activity log and the **Common Issues** page if a rule stays blocked.
 
 ### Best Practices
 
 1. **Default Setup (Recommended):**
    - Keep `SYNC_ALL_CLOUDFLARE_POLICIES=false` (default)
-   - Only DockFlare-managed policies appear
+   - Only DockFlare-managed policies and linked external policies appear
    - Clean, focused policy list
 
 2. **Advanced Setup (Power Users):**
    - Enable `SYNC_ALL_CLOUDFLARE_POLICIES=true`
-   - View and manage ALL policies in one place
-   - Rename external policies to `DockFlare-` prefix for organization
+   - View all policies in one place
+   - Manage external policies in Cloudflare Zero Trust and apply them to services from DockFlare
 
 3. **Hybrid Approach:**
    - Keep sync disabled by default
-   - Manually rename important external policies to `DockFlare-*` in Cloudflare
-   - They'll automatically appear after next sync
+   - Create Access Groups in DockFlare for policies you want DockFlare to own and manage
+   - Import an external policy only when you intentionally want to reference it; it stays read-only in DockFlare
 
 4. **Policy Naming Convention:**
    ```
-   DockFlare-AccessGroup-<id>     # Auto-generated by access groups
-   DockFlare-<custom-name>         # Your renamed external policies
-   <anything-else>                 # Pure external (only visible if sync enabled)
+   DockFlare-AccessGroup-<id>     # Auto-generated for DockFlare-managed Access Groups
+   DockFlare-<custom-name>         # Naming convention only; it does not transfer ownership
+   <anything-else>                 # External policy (visible in DockFlare when synced)
    ```
+
+**Operational note:** If an Access application cannot be created, the rule stays out of ingress rather than serving without protection. Fix the Access Group or Cloudflare permissions and reconcile again; no manual ingress edit is required.

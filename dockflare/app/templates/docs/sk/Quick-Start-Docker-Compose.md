@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Rýchly štart (Docker Compose)
 
 Táto príručka prevádza najrýchlejším spôsobom, ako spustiť DockFlare so spevneným socket proxy a rootless konfiguráciou Mastera.

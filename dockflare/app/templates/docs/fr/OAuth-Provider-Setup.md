@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 ## Configuration du fournisseur OAuth
 
 > **📌 Important :** Ce guide sert à configurer **l'authentification de l'interface web de DockFlare**. Si vous souhaitez configurer OAuth/OIDC pour les **politiques d'accès Cloudflare** afin de protéger vos services, consultez plutôt [Fournisseurs d'identité](Identity-Providers.md).

@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Externe `cloudflared`-Modus
 
 DockFlare unterstützt o dr **Externe `cloudflared`-Modus**. Dä isch für Lüt gmacht, wo `cloudflared` nid vo DockFlare verwalte lah wöi, sondern sälber deploye u betreibe.

@@ -33,11 +33,26 @@ This page lists some of the common issues that users may encounter and how to re
 
 ### Issue: An Access Policy (Zero Trust) is not being applied to a service.
 
+**Important:** DockFlare fails closed for rules that require an Access application. If the Access application cannot be resolved or created, DockFlare keeps the rule out of tunnel ingress rather than serving it without protection, and leaves any existing Access application unchanged. Fix the problem below and reconcile again; no manual ingress edit is required.
+
 **Solution:**
 1.  **Check API Token Permissions:** Ensure your API token has the `Account:Access: Apps and Policies:Edit` permission.
 2.  **Check for UI Overrides:** In the DockFlare dashboard, check if the rule has a "UI Override" status. UI overrides take precedence over labels.
 3.  **Check Access Group ID:** If you are using `dockflare.access.group`, make sure the ID you specified in the label **exactly** matches the ID you created for the Access Group on the "Access Policies" page.
 4.  **Check the Cloudflare Dashboard:** Log in to your Cloudflare Zero Trust dashboard. Navigate to **Access -> Applications** to see if the Access Application was created. Sometimes, Cloudflare will show an error there that is not visible in the API response.
+5.  **Check for policy resolution errors:** Search the DockFlare logs for `Access policy resolution failed`. Confirm that every selected Access Group exists and has at least one usable policy, and that any external (Cloudflare-owned) group references a verified reusable policy. External groups cannot be used when reusable policies are disabled.
+6.  **Legacy authentication labels:** If you use `dockflare.access.policy=authenticate`, configure a Cloudflare account email or migrate to an Access Group such as `authenticated-default`; otherwise the rule stays withheld from ingress.
+7.  **Read-only policies:** External and system policies cannot be edited or deleted in DockFlare. Edit external policies in Cloudflare Zero Trust, then run reconciliation again.
+8.  **Manual rules:** If creating or editing a manual rule fails with an access-application error, the change was rejected or rolled back. Fix the Access Group or Cloudflare API permissions and retry.
+
+If the application now exists but the route is still missing, trigger reconciliation (for example by restarting DockFlare) and check the activity log for remaining errors.
+
+---
+
+### Issue: A rule with an Access Group is missing from tunnel ingress (or my service returns 404 after adding a policy).
+
+**Solution:**
+This is the fail-closed behavior in action. DockFlare does not publish a rule to tunnel ingress until its required Access application exists, so a misconfigured Access Group, an unverified external policy, or an Access API failure cannot expose the service without protection. Check the DockFlare logs for `Access policy resolution failed` or an access-application creation error, fix the Access Group or Cloudflare permissions, and run reconciliation again. Once the application exists, the ingress entry is restored automatically.
 
 ---
 

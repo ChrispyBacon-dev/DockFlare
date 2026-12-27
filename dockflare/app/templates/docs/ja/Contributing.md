@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # DockFlare に貢献する
 
 DockFlare への貢献をご検討いただきありがとうございます。コミュニティの協力はプロジェクトにとって非常に重要です。このページでは、貢献方法のガイドラインをまとめます。

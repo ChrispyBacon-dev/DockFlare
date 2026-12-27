@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Inicio rápido (Docker Compose)
 
 Esta guía explica la forma más rápida de ejecutar DockFlare con el socket proxy reforzado y la configuración rootless del Master.

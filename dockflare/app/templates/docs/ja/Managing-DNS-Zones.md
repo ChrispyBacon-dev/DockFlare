@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # DNS ゾーンの管理
 
 DockFlare は、同じ Cloudflare アカウント内にある複数ドメイン（Cloudflare Zones）にまたがって DNS レコードを管理できます。つまり、1 つの DockFlare インスタンスから `service-a.domain-one.com` と `service-b.another-domain.org` の両方を運用できます。

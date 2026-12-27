@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Wartig & Problem löse
 
 DockFlare Email isch so designt, dass wenig Wartig nötig isch. Aber s Verstah vo Backups u häufige Problem isch wichtig für d langfristigi Zuverlässigkeit.

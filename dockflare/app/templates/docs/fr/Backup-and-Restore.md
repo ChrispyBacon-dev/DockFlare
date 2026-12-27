@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Sauvegarde et restauration
 
 DockFlare 3.0 introduit une archive de sauvegarde complète afin que vous puissiez déplacer un maître vers un nouveau matériel, récupérer après une panne ou effectuer des mises à niveau sans toucher au répertoire de données brutes.

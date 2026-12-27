@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 健康检查
 
 DockFlare 包含一个专用的健康检查端点，可以与 Docker 的内置健康检查机制一起使用。这使得 Docker 能够监控 DockFlare 应用程序的运行状况，并在它变得无响应时自动重新启动它。

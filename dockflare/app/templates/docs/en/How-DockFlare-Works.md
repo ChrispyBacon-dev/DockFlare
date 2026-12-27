@@ -13,7 +13,7 @@ The core workflow can be broken down into a few key steps:
 3.  **Cloudflare API Interaction**: Based on the labels, DockFlare communicates with the Cloudflare API to configure the necessary resources:
     *   **Cloudflare Tunnel**: It adds an ingress rule to your designated Cloudflare Tunnel. This rule points the public hostname to the container's internal network address (e.g., `http://my-app:8080`).
     *   **DNS Management**: It creates a CNAME DNS record in your Cloudflare DNS zone, pointing your desired public hostname (e.g., `my-app.example.com`) to your Cloudflare Tunnel.
-    *   **Access Policies**: If you've specified access control labels, DockFlare creates or updates a reusable Cloudflare Access Policy to secure your service with Zero Trust rules (e.g., requiring a login from your identity provider or issuing a public `bypass`).
+    *   **Access Policies**: If you've specified access control labels, DockFlare creates or updates a reusable Cloudflare Access Policy to secure your service with Zero Trust rules (e.g., requiring a login from your identity provider or issuing a public `bypass`). A rule that requires an Access application is only added to tunnel ingress after that application exists; if the policy cannot be resolved or created, the existing Access application is left untouched and the rule stays out of ingress until the issue is fixed.
 
 4.  **Automatic Cleanup**: When a managed container is stopped or removed, DockFlare automatically triggers a cleanup process. It removes the corresponding ingress rule from the Cloudflare Tunnel and, if no other service is using the hostname, deletes the DNS record and the Access Application. This prevents stale records and keeps your Cloudflare configuration clean.
 
@@ -55,7 +55,7 @@ DockFlare now uses a **reusable policy architecture** that aligns with Cloudflar
 2. **Access Applications** → Reference → **Reusable Policy IDs**
 3. **Single source of truth** - update once, applies everywhere
 
-This architecture eliminates policy duplication and allows you to manage policies from either DockFlare or the Cloudflare dashboard with full bi-directional sync.
+This architecture eliminates policy duplication. DockFlare-managed Access Groups are the source of truth and sync outbound to Cloudflare; Cloudflare-side edits to those policies are not imported back. External (Cloudflare-owned) policies can be imported and applied, but they are read-only in DockFlare.
 
 ### System-Managed Policies
 
@@ -85,6 +85,8 @@ DockFlare automatically migrates legacy labels to use system policies:
 - `dockflare.access.policy=authenticate` → Uses `authenticated-default`
 
 Migration happens transparently during container processing and reconciliation. No manual intervention required.
+
+**Note:** Migrating `dockflare.access.policy=authenticate` requires a configured Cloudflare account email. If that email is unavailable, the label cannot be migrated and the rule remains withheld from tunnel ingress until you switch to an Access Group such as `authenticated-default`.
 
 ### Zone Default Policies
 

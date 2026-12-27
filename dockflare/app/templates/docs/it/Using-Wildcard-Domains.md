@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Utilizzo di domini wildcard
 
 DockFlare supporta l'utilizzo di domini con wildcard (ad esempio, `*.example.com`) per instradare il traffico per più sottodomini a un singolo servizio. Ciò è particolarmente utile per le applicazioni che gestiscono sottodomini dinamici, come servizi multi-tenant o dashboard personali come Heimdall.

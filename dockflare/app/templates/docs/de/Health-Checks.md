@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Health Checks (Gesundheitsprüfungen)
 
 DockFlare bietet einen dedizierten Endpunkt zur Integritätsprüfung (Health Check), der mit dem integrierten Health-Check-Mechanismus von Docker verwendet werden kann. Dadurch kann Docker den Status der DockFlare-Anwendung überwachen und sie automatisch neu starten, falls sie nicht mehr reagiert.

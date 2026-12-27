@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # モード間の切り替え
 
 DockFlare は、**Internal**（デフォルト）と **External** `cloudflared` モードをいつでも切り替えられます。このガイドでは、移行をスムーズに行うための手順を説明します。

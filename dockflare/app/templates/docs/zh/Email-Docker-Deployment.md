@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Docker 部署（邮件配置文件）
 
 DockFlare 邮件套件由两个额外的微服务组成：**Mail Manager** 和 **Webmail PWA**。这些服务是可选的，通过 Docker Compose 的**配置文件（profiles）**进行管理。

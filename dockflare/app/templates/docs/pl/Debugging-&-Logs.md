@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Debugowanie i dzienniki
 
 Podczas rozwiązywania problemów z DockFlare głównymi narzędziami są dzienniki generowane przez kontener DockFlare i zarządzanego przez niego agenta `cloudflared`.

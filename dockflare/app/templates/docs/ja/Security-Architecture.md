@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # DockFlare のセキュリティアーキテクチャと強化
 
 このドキュメントでは、DockFlare 3.0+ において、Master ノードと登録済みエージェントの両方をどのように保護しているかを説明します。DockFlare に組み込まれている保護機構と、推奨される運用プラクティスを整理することで、セキュリティ監査を補完します。

@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Typowe problemy
 
 Na tej stronie wymieniono niektóre typowe problemy, jakie mogą napotkać użytkownicy, oraz sposoby ich rozwiązania.

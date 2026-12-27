@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Penggunaan Dasar (Satu Domain)
 
 Panduan ini menunjukkan use case paling umum untuk DockFlare: mengekspos satu container Docker ke internet menggunakan satu hostname publik.

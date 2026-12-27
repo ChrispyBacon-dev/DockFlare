@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Container-Labels Referenz
 
 DockFlare wird hauptsächlich über Docker-Labels konfiguriert, die an Ihre Container angehängt sind. Diese Seite bietet eine umfassende Referenz für alle unterstützten Labels.

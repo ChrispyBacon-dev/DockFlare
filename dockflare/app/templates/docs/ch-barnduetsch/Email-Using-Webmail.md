@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Webmail bruuche (PWA)
 
 DockFlare beinhaltet en modernen, responsive Webmail-Client, wo dir ermöglicht, dini E-Mails vo jedem Gerät us z verwalte.

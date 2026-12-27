@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Ako funguje riadené odstránenie (graceful deletion)
 
 Keď zastavíš kontajner spravovaný cez DockFlare, možno si všimneš, že jeho príslušný verejný hostname nezmizne okamžite. Je to kvôli funkcii nazvanej **graceful deletion** (šetrné odstránenie).

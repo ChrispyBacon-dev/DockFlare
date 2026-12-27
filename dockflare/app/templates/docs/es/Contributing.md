@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Contribuyendo a DockFlare
 
 En primer lugar, ¡gracias por considerar contribuir a DockFlare! Las contribuciones de la comunidad son increíblemente valiosas. Este documento proporciona algunas pautas para contribuir.

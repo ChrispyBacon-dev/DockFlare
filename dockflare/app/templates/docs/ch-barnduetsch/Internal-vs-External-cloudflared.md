@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Interne vs. externe `cloudflared`
 
 DockFlare cha i zwöi Modis loufe, zum `cloudflared` z verwalte. `cloudflared` isch dr Teil, wo d permanänti Verbindig zwüsche dim Server u em Cloudflare-Netz ufbout. Wänn du de Unterschied vo de beidne Modis verstande hesch, chasch ds passendere Setup für dini Umgebig wähle.

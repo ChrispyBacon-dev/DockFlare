@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Mitwirken an DockFlare
 
 Zunächst einmal: Vielen Dank, dass Sie in Erwägung ziehen, zu DockFlare beizutragen! Beiträge aus der Community sind unglaublich wertvoll. In diesem Dokument finden Sie einige Richtlinien für Ihre Mitarbeit.

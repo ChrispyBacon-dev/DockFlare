@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # 使用多个域（索引标签）
 
 DockFlare 提供了一个名为 **索引标签** 的强大功能，允许您为单个容器定义多个独立的入口规则。当您想要在不同的公共主机名上公开同一服务的不同端口或路径时，这特别有用。

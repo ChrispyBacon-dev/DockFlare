@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Zarządzanie skrzynkami i limitami
 
 Karta **Zarządzanie skrzynkami** na stronie Poczta e-mail to miejsce, w którym kontrolujesz, kto może odbierać pocztę i ile miejsca może używać.

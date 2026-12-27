@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Domain-Istellig & Konfiguration
 
 Sobald dini Docker-Container mit em `email`-Profil loufe, chasch de automatisierte Istelligsprozess i de DockFlare Web-UI starte.

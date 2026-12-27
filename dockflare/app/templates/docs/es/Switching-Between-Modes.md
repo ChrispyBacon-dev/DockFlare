@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Cambiar entre modos
 
 Puede cambiar DockFlare entre los modos **Interno** (predeterminado) y **Externo** `cloudflared` en cualquier momento. Esta guía explica el proceso para una transición sin problemas.

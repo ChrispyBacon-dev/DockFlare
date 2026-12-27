@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 ## Konfiguracja dostawcy OAuth
 
 > **📌 Ważne:** Ten przewodnik dotyczy konfiguracji **uwierzytelniania panelu administracyjnego DockFlare** (czyli logowania do samego DockFlare). Jeśli chcesz skonfigurować OAuth/OIDC dla **zasad dostępu Cloudflare** w celu ochrony swoich usług, zobacz [Dostawcy tożsamości](Identity-Providers.md).

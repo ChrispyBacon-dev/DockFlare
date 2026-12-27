@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Controlli sanitari
 
 DockFlare include un endpoint di controllo dello stato dedicato che può essere utilizzato con il meccanismo di controllo dello stato integrato di Docker. Ciò consente a Docker di monitorare lo stato dell'applicazione DockFlare e di riavviarla automaticamente se non risponde.

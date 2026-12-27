@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Menggunakan Wildcard Domain
 
 DockFlare mendukung wildcard domain, misalnya `*.example.com`, untuk merutekan trafik dari banyak subdomain ke satu layanan. Ini sangat berguna untuk aplikasi yang menangani subdomain dinamis, seperti layanan multi-tenant atau dashboard pribadi seperti Heimdall.

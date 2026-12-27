@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # DockFlare Agent y arquitectura multiservidor
 
 DockFlare 3.0 introduce un modelo de ejecución distribuido que le permite gestionar túneles de Cloudflare en varios hosts Docker. El **Master** de DockFlare coordina la configuración, mientras que los **agentes** ligeros se ejecutan junto a sus cargas de trabajo y mantienen sincronizada su instancia local de `cloudflared`.

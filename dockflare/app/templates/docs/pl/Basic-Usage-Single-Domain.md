@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Podstawowe użycie (pojedyncza domena)
 
 W tym przewodniku przedstawiono najczęstszy przypadek użycia DockFlare: udostępnienie pojedynczego kontenera Docker w Internecie pod publiczną nazwą hosta.

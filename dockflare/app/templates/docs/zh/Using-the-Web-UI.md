@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # 使用网页管理界面
 
 DockFlare 的网页管理界面用于管理、监控和配置服务。对于超出简单 Docker 标签范围的操作，它提供了更直观的处理方式。

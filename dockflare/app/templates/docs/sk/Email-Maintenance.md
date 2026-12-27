@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Údržba a riešenie problémov
 
 E-mail DockFlare je navrhnutý tak, aby si vyžadoval minimum údržby, no pochopiť, ako riešiť zálohy a bežné problémy, je pre dlhodobú spoľahlivosť dôležité.

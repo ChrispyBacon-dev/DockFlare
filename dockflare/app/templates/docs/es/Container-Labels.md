@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Referencia de etiquetas de contenedores
 
 DockFlare se configura principalmente a través de etiquetas Docker adjuntas a sus contenedores. Esta página proporciona una referencia completa para todas las etiquetas compatibles.

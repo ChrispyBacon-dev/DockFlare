@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Graceful Deletion を理解する
 
 DockFlare が管理しているコンテナを停止しても、対応する公開ホスト名がすぐにオフラインにならないことがあります。これは **Graceful Deletion** という機能によるものです。

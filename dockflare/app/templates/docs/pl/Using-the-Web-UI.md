@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Korzystanie z panelu administracyjnego
 
 Panel administracyjny DockFlare służy do zarządzania usługami, monitorowania ich stanu i zmiany konfiguracji. Pozwala wygodnie wykonać operacje, których nie da się sensownie obsłużyć samymi etykietami Dockera.

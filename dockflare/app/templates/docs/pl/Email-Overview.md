@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Przegląd pakietu poczty e-mail
 
 DockFlare Email to w pełni samodzielnie hostowany, suwerenny system poczty elektronicznej zbudowany na istniejącej infrastrukturze DockFlare. Zaprojektowany tak, aby łączyć wygodę poczty chmurowej z prywatnością i kontrolą płynącą z samodzielnego hostingu.

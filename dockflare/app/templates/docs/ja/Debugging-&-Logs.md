@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # デバッグとログ
 
 DockFlare の問題を調査するときに最も重要なのは、DockFlare コンテナ本体と管理対象 `cloudflared` Agent が出力するログです。

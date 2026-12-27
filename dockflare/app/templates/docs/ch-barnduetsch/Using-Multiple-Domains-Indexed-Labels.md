@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Mehri Domains bruuche (indexierti Labels)
 
 Mit **indexierte Labels** chasch für e einzige Container mehri unabhängigi Ingress-Regle definieren. Das isch praktisch, wänn e Dienst mehri Ports oder Pfäd het, wo under verschidene Hostname söue laufe.

@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Réglage des performances
 
 Pour la grande majorité des utilisateurs, les paramètres par défaut de DockFlare offrent un bon équilibre entre performances et utilisation des ressources. Toutefois, dans des environnements très vastes ou très dynamiques, vous pouvez bénéficier du réglage de certains paramètres avancés liés aux performances.

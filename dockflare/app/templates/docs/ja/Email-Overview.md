@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # メールスイート概要
 
 DockFlare Email は、既存の DockFlare インフラストラクチャ上に構築された、完全なセルフホスト型の主権メールシステムです。クラウドベースのメールサービスの利便性と、セルフホスティングのプライバシーおよびコントロールを両立させることを目的として設計されています。

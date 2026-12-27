@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # ヘルスチェック
 
 DockFlare には、Docker の組み込みヘルスチェック機能で使える専用エンドポイントがあります。これにより、Docker は DockFlare アプリケーションの状態を監視し、応答しなくなった場合に自動で再起動できます。

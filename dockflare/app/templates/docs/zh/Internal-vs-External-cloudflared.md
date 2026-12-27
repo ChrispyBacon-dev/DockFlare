@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # 内部与外部 `cloudflared`
 
 DockFlare 可以以两种模式运行来管理 `cloudflared` 代理，该代理实际上是在您的服务器和 Cloudflare 网络之间创建持久连接的软件。了解这两种模式是为您的环境选择正确设置的关键。

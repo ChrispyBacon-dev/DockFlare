@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Trvalé uloženie stavu
 
 DockFlare je stavová aplikácia. Potrebuje si udržiavať prehľad o službách, ktoré spravuje, o UI prepisoch a ďalších detailoch konfigurácie. Tento stav sa ukladá na disk, aby sa tvoja konfigurácia nestratila pri reštarte alebo znovuvytvorení DockFlare kontajnera.

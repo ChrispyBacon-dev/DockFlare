@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Backup u Wiederhärstellig
 
 DockFlare 3.0 het es vollständigs Backup-Archiv. Damit chasch e Master uf nöii Hardware umzügle, nach eme Usfall schnäll wieder härstelle oder es Upgrade vorbereite, ohni ds Dateiverzeichnis diräkt manuell aafasse z müesse.

@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Health Checks
 
 DockFlare het e eigete Endpunkt für Health Checks. Dä chasch mit em Docker-Healthcheck verknüpfe, damit Docker überwacht, öb d Aawändig no sauber reagiert, u dr Container automatisch neu startet, falls öppis hängt.

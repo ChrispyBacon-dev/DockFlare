@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Utilisation de base (domaine unique)
 
 Ce guide présente le cas d'utilisation le plus courant de DockFlare : exposer un seul conteneur Docker à Internet sur un nom d'hôte public.

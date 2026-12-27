@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Proveedores de identidad
 
 > **📌 Importante:** Esta guía sirve para configurar **proveedores de identidad para las políticas de acceso de Cloudflare** con el fin de proteger sus servicios y aplicaciones. Si desea configurar OAuth/OIDC para **iniciar sesión en la interfaz web de DockFlare**, consulte [Configuración del proveedor OAuth](OAuth-Provider-Setup.md).

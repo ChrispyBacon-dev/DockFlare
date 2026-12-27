@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Agent DockFlare a viacserverová architektúra
 
 DockFlare 3.0 zavádza model distribuovaného vykonávania, ktorý ti umožní spravovať Cloudflare tunely naprieč viacerými Docker hostiteľmi. DockFlare **Master** koordinuje konfiguráciu, kým odľahčení **agenti** bežia popri tvojich záťažiach a udržiavajú svoju lokálnu inštanciu `cloudflared` zosynchronizovanú s Masterom.

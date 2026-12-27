@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # DockFlare Agent & Arsitektur Multi-Server
 
 DockFlare 3.0 memperkenalkan model eksekusi terdistribusi yang memungkinkan Anda mengelola Cloudflare Tunnel di banyak host Docker. DockFlare **Master** mengoordinasikan konfigurasi, sementara **Agent** yang ringan berjalan di dekat workload Anda dan menjaga instance `cloudflared` lokalnya tetap sinkron dengan master.

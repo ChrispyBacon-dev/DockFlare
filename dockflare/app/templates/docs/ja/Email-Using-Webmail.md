@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # ウェブメールを使う (PWA)
 
 DockFlare には、あらゆるデバイスからメールを管理できる、モダンでレスポンシブなウェブメールクライアントが含まれています。

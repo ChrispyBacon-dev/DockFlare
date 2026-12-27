@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Panoramica della Suite e-mail
 
 DockFlare Email è un sistema di posta elettronica completamente auto-ospitato e sovrano, costruito sulla tua infrastruttura DockFlare esistente. È progettato per offrire la comodità della posta elettronica cloud con la privacy e il controllo dell'auto-hosting.

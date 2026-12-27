@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Witamy w dokumentacji DockFlare!
 
 DockFlare to samodzielnie hostowany kontroler ingressu, który upraszcza zarządzanie Cloudflare Tunnel i Zero Trust. Wykorzystuje etykiety Dockera do automatycznej konfiguracji, a jednocześnie udostępnia rozbudowany panel administracyjny do ręcznego definiowania usług i nadpisywania zasad.

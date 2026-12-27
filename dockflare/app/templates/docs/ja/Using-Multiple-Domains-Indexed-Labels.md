@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 複数のドメインの使用 (インデックス付きラベル)
 
 DockFlare には **インデックス付きラベル（indexed labels）** という機能があり、1 つのコンテナに対して複数の独立した入口ルールを定義できます。同一サービスの別ポートや別パスを、異なる公開ホスト名で公開したい場合に便利です。

@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Debugging & Log
 
 Saat melakukan troubleshooting pada DockFlare, alat utama Anda adalah log dari container DockFlare dan agent `cloudflared` yang dikelolanya.

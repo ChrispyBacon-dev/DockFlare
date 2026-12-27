@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # メールボックスとクォータ管理
 
 メールページの **メールボックス管理** カードでは、誰がメールを受信できるか、どれだけのストレージを使用できるかを制御します。

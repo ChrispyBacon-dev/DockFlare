@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Praktik Terbaik & Contoh Access Policy
 
 Fitur keamanan paling kuat di DockFlare adalah **Access Groups**. Fitur ini menyediakan cara yang terpusat, dapat dipakai ulang, dan mudah dirawat untuk mengamankan layanan Anda dengan Cloudflare Zero Trust.

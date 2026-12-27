@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Správa DNS zón
 
 DockFlare dokáže spravovať DNS záznamy naprieč viacerými doménami (Cloudflare zónami) v rámci toho istého Cloudflare účtu. Umožňuje ti to prevádzkovať služby na `service-a.domain-one.com` a `service-b.another-domain.org` z tej istej inštancie DockFlare.

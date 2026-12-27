@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 ## Einrichtung eines OAuth-Anbieters
 
 > **📌 Wichtig:** Dieser Leitfaden beschreibt die Konfiguration der **DockFlare Web-UI-Authentifizierung**. Wenn Sie OAuth/OIDC für **Cloudflare Access Policies** einrichten möchten, um Ihre Dienste zu schützen, lesen Sie stattdessen [Identitätsanbieter](Identity-Providers.md).

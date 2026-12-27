@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Docker デプロイメント (メールプロファイル)
 
 DockFlare メールスイートは、**Mail Manager** と **Webmail PWA** という 2 つの追加マイクロサービスで構成されています。これらのサービスはオプションであり、Docker Compose の**プロファイル**を使用して管理されます。

@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Menggunakan Webmail (PWA)
 
 DockFlare menyertakan klien webmail modern dan responsif yang memungkinkan Anda mengelola email dari perangkat apa pun.

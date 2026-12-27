@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # Persistänte Status
 
 DockFlare isch e zustandsbehafteti Aawändig. Verwalteti Dienscht, UI-Overrides u angeri Konfigurationsdate müesse irgendwone persistiert wärde, damit nach eme Neustart oder eme Container-Neubau nid aues verlore geit.

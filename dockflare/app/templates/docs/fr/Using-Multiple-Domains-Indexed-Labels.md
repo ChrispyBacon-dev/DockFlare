@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # Utilisation de plusieurs domaines (étiquettes indexées)
 
 DockFlare fournit une fonctionnalité puissante appelée **étiquettes indexées** qui vous permet de définir plusieurs règles d'entrée indépendantes pour un seul conteneur. Ceci est particulièrement utile lorsque vous souhaitez exposer différents ports ou chemins du même service sur différents noms d'hôtes publics.

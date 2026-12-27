@@ -1,3 +1,5 @@
+> **Translation notice:** This page has not yet been updated for the latest DockFlare release. Updated translations are on the way; until they arrive, please check the English documentation for current instructions.
+
 # Backup & Restore
 
 DockFlare 3.0 memperkenalkan arsip backup penuh sehingga Anda bisa memindahkan master ke hardware baru, memulihkan dari kegagalan, atau menyiapkan upgrade tanpa harus menyentuh direktori data mentah.

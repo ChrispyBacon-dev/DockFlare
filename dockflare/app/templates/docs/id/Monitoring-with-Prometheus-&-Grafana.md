@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # Monitoring dengan Prometheus & Grafana
 
 Agent `cloudflared` yang dikelola DockFlare dapat mengekspos berbagai metrik performa dan kesehatan dalam format Prometheus. Dengan mengumpulkan dan memvisualisasikan metrik ini, Anda bisa mendapatkan wawasan penting tentang trafik tunnel, latensi, dan error rate.

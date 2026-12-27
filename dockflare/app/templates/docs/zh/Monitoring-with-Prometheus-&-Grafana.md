@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 使用 Prometheus 和 Grafana 进行监控
 
 DockFlare 管理的 `cloudflared` 代理可以以 Prometheus 格式公开各种性能和运行状况指标。通过收集和可视化这些指标，您可以获得有关隧道流量、延迟和错误率的宝贵见解。

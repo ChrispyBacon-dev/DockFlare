@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Strojenie wydajności
 
 W przypadku zdecydowanej większości użytkowników domyślne ustawienia DockFlare zapewniają dobrą równowagę wydajności i wykorzystania zasobów. Jednakże w bardzo dużych lub bardzo dynamicznych środowiskach korzystne może być dostrojenie niektórych zaawansowanych parametrów związanych z wydajnością.

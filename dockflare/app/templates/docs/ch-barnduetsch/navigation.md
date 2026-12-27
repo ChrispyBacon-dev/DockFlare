@@ -1,3 +1,5 @@
+> **Translation notice:** This translated help page may be outdated. It does not yet reflect the latest DockFlare version and features, and updated translations are coming soon. Please use the English documentation for the most current information.
+
 # Willkomme bi de DockFlare-Doku
 
 DockFlare isch e sälber hosteti Ingress-Lösig, wo dir d Verwaltig vo Cloudflare Tunnel u Zero Trust vereifacht. S meischte machsch über Docker-Labels, u wänn s nötig isch, chasch i dr Web UI no manuell iigreife.

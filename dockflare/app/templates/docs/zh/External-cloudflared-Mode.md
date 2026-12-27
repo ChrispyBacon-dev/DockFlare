@@ -1,3 +1,5 @@
+> **Translation notice:** The translation of this page lags behind the current DockFlare version and features. New translations are still being prepared, so please consult the English help pages for up-to-date details.
+
 # 外部 `cloudflared` 模式
 
 DockFlare 为想要自行管理 `cloudflared` 代理的用户提供了高级的“外部 `cloudflared` 模式”。

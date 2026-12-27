@@ -20,6 +20,7 @@ All notable changes to this project will be documented in this file.
 - **Webmail dependency refresh:** Axios 1.23.0, DOMPurify 3.5.2, and Vite 8.4.6, with refreshed overrides for follow-redirects 1.16.3, brace-expansion 5.1.6, source-map-js 1.3.0, postcss-selector-parser 6.1.6, cross-spawn 7.1.1, fast-uri 3.1.9, semver 6.3.2, serialize-javascript 7.1.3, and terser 5.51.4. The production `npm audit` is clean; four remaining moderate advisories are dev/build-only in the workbox `glob`/`minimatch` chain and are not included in the served bundle.
 - **DockFlare CSS toolchain overrides:** Updated brace-expansion to 5.1.6 and added source-map-js 1.3.0 and postcss-selector-parser 6.1.6 overrides; the full `npm audit` is clean.
 - **Container base images:** DockFlare's CSS build stage moves from Node 20 (EOL) to `node:24-alpine`, and its runtime and mail-manager move to `python:3.13.18-slim`; the agent moves from Python 3.11.6 to `python:3.13.18-slim`; webmail moves from EOL `nginx:1.27-alpine` to `nginx:1.30-alpine`. Generated deploy snippets, installers, compose files, and docs now use `tecnativa/docker-socket-proxy:3.4` and `alpine:3.24`.
+- **Help documentation:** Updated the English Access Policy help pages for read-only external/system policies, one-way policy ownership, and fail-closed ingress behavior. Non-English help pages now show an English notice that their translations are outdated and updated translations are still to come.
 
 ## [v3.1.6] - 2026-09-19
 

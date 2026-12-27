@@ -1,3 +1,5 @@
+> **Translation notice:** This translation is out of date. Refreshed translations covering the latest DockFlare features are still to come. For accurate, current guidance, please refer to the English help pages.
+
 # ワイルドカード ドメインの使用
 
 DockFlare は、ワイルドカードドメイン（例: `*.example.com`）を使って複数サブドメインのトラフィックを 1 つのサービスへルーティングできます。マルチテナントサービスや、Heimdall のように動的なサブドメインを扱うアプリで特に便利です。

@@ -1,3 +1,5 @@
+> **Translation notice:** Parts of this translated page may be stale because translations for the current DockFlare version and newest features have not been completed yet. In the meantime, the English documentation is the most reliable reference.
+
 # 基本用法（单域）
 
 本指南演示了 DockFlare 最常见的用例：通过公共主机名向互联网公开单个 Docker 容器。
